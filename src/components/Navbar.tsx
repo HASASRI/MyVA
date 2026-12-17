@@ -73,33 +73,23 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <button 
               onClick={() => onSelectTab('dashboard')}
               className="flex items-center gap-2.5 text-left group focus:outline-none"
             >
-              <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-2 ring-primary/20 shadow-md shadow-primary/20 group-hover:scale-105 group-hover:ring-primary/40 transition-all bg-gradient-to-tr from-primary to-primary-container shrink-0">
+              <div className="h-9 sm:h-10 px-2 py-1 rounded-xl bg-white border border-slate-200/90 shadow-xs group-hover:shadow-md group-hover:border-primary/30 group-hover:scale-[1.03] transition-all flex items-center justify-center shrink-0">
                 <img 
-                  src="/src/assets/images/myva_logo_1797491805537.jpg" 
+                  src="/assets/aistudio/image_652b7fa3.png" 
                   alt="MyVA Logo" 
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    // Fallback to stylized sparkle if image load fails
-                    e.currentTarget.style.display = 'none';
-                  }}
+                  className="h-full w-auto object-contain"
                 />
               </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display font-extrabold text-xl tracking-tight text-on-surface">
-                    MyVA
-                  </span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary uppercase tracking-wider">
-                    CSE/IT
-                  </span>
-                </div>
-                <p className="text-[11px] text-outline font-medium tracking-tight -mt-0.5 hidden sm:block">
+              <div className="hidden sm:flex flex-col border-l border-surface-container-high pl-2.5">
+                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary uppercase tracking-wider w-fit leading-none">
+                  CSE/IT
+                </span>
+                <p className="text-[11px] text-outline font-medium tracking-tight mt-0.5 whitespace-nowrap">
                   Your Career Companion
                 </p>
               </div>
@@ -218,7 +208,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 Email Account
                               </span>
                             )}
-                            <span className="text-[10px] text-outline font-medium">90% Ready</span>
+                            <span className="text-[10px] text-outline font-medium">{profile.readinessScore ?? 0}% Ready</span>
                           </div>
                         </div>
 

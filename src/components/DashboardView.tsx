@@ -120,8 +120,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   // Upcoming placement drive
   const urgentDrives = placementDrives.slice(0, 3);
 
-  // Active roadmap phase
-  const activePhase = roadmapPhases.find(p => p.number === 2) || roadmapPhases[0];
+  // Active roadmap phase (defaults to Phase 1 for fresh start)
+  const activePhase = roadmapPhases.find(p => p.milestones.some(m => m.status === 'in_progress')) || roadmapPhases[0];
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
@@ -165,7 +165,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </div>
 
                 <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight">
-                  Welcome back, {profile.name}! 👋
+                  {authUser && profile.name && !['CSE Student', 'MyVA Student', 'Student'].includes(profile.name)
+                    ? `Welcome to MyVA, ${profile.name}! 👋`
+                    : 'Welcome to MyVA! 👋'}
                 </h1>
                 <p className="text-indigo-200 text-base sm:text-lg font-semibold">
                   Your path to {profile.primaryGoal} is on track.
@@ -182,7 +184,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             <p className="text-indigo-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
-              {profile.degree} student at {profile.college}. Keep up your {profile.dailyStreakDays}-day streak—you are preparing for {profile.targetCompanyTypes.join(', ')} with target CTC {profile.expectedCtcRange}.
+              {profile.degree} student at {profile.college}.{' '}
+              {profile.dailyStreakDays > 0
+                ? `Keep up your ${profile.dailyStreakDays}-day streak—`
+                : 'Start your daily practice streak today—'}
+              you are preparing for {profile.targetCompanyTypes.join(', ')} with target CTC {profile.expectedCtcRange}.
             </p>
 
             {/* Quick action buttons */}
@@ -243,16 +249,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 Placement Readiness
               </span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
-                Tier-1 Ready
+                {(profile.readinessScore ?? 0) >= 85
+                  ? 'Tier-1 Ready'
+                  : (profile.readinessScore ?? 0) >= 50
+                  ? 'In Progress'
+                  : (profile.readinessScore ?? 0) > 0
+                  ? 'Building'
+                  : 'Fresh Start'}
               </span>
             </div>
 
             <div className="flex items-baseline gap-2">
               <span 
                 className="font-display text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(52,211,153,0.35)] select-none inline-block transition-all duration-300 hover:scale-105 cursor-default"
-                title={`Placement Readiness Score: ${profile.readinessScore ?? 90}%`}
+                title={`Placement Readiness Score: ${profile.readinessScore ?? 0}%`}
               >
-                {profile.readinessScore ?? 90}%
+                {profile.readinessScore ?? 0}%
               </span>
               <span className="text-xs text-indigo-200 font-medium">
                 Overall Profile Strength
@@ -263,7 +275,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="w-full bg-black/20 rounded-full h-2.5 overflow-hidden">
               <div 
                 className="bg-gradient-to-r from-emerald-400 to-teal-300 h-2.5 rounded-full transition-all duration-1000"
-                style={{ width: `${profile.readinessScore ?? 90}%` }}
+                style={{ width: `${profile.readinessScore ?? 0}%` }}
               />
             </div>
 
@@ -356,7 +368,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-primary px-2.5 py-0.5 rounded-full bg-primary/10">
-                  CURRENT SPRINT • PHASE 2
+                  ROADMAP • PHASE {activePhase.number}
                 </span>
                 <h2 className="font-display font-bold text-lg text-on-surface mt-1">
                   {activePhase.title}
@@ -792,12 +804,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </div>
                   <div>
                     <p className="text-xs font-bold text-on-surface">LeetCode</p>
-                    <p className="text-[11px] text-outline">@{profile.leetCodeUsername} • Contest {profile.leetCodeRating}</p>
+                    <p className="text-[11px] text-outline">
+                      {profile.leetCodeUsername
+                        ? `@${profile.leetCodeUsername} • Contest ${profile.leetCodeRating || 0}`
+                        : 'Not connected yet'}
+                    </p>
                   </div>
                 </div>
                 <div className="text-right">
                   <p className="text-xs font-bold text-amber-600">{profile.leetCodeSolved} Solved</p>
-                  <p className="text-[10px] text-outline">Top 18%</p>
+                  <p className="text-[10px] text-outline">
+                    {profile.leetCodeSolved > 0 ? 'Synced' : 'Update in Profile'}
+                  </p>
                 </div>
               </div>
 
@@ -808,7 +826,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </div>
                   <div>
                     <p className="text-xs font-bold text-on-surface">GitHub</p>
-                    <p className="text-[11px] text-outline">@{profile.gitHubUsername} • {profile.gitHubRepos} repos</p>
+                    <p className="text-[11px] text-outline">
+                      {profile.gitHubUsername
+                        ? `@${profile.gitHubUsername} • ${profile.gitHubRepos} repos`
+                        : 'Not connected yet'}
+                    </p>
                   </div>
                 </div>
                 <div className="text-right">

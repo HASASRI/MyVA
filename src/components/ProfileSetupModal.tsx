@@ -33,7 +33,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({
     name: authUser?.name || initialProfile.name,
     email: authUser?.email || initialProfile.email,
     avatarUrl: authUser?.avatarUrl || initialProfile.avatarUrl,
-    readinessScore: initialProfile.readinessScore || 90, // Keep 90% default
+    readinessScore: initialProfile.readinessScore ?? 0,
   }));
 
   const [step, setStep] = useState<1 | 2>(1); // 1: Academic & College, 2: Career Targets & Readiness
@@ -68,7 +68,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({
       setIsSubmitting(false);
       onComplete({
         ...formData,
-        readinessScore: Number(formData.readinessScore) || 90,
+        readinessScore: Number(formData.readinessScore) || 0,
       });
     }, 600);
   };
@@ -147,7 +147,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({
                     type="text"
                     value={formData.rollNo}
                     onChange={(e) => setFormData({ ...formData, rollNo: e.target.value })}
-                    placeholder="e.g. 2024MCS014"
+                    placeholder="e.g. 2024CSE001"
                     required
                     className="w-full px-3.5 py-2.5 rounded-xl border border-surface-container-high bg-surface-container-low text-xs text-on-surface focus:outline-none focus:border-primary"
                   />
@@ -300,7 +300,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({
                       className="w-full px-3.5 py-2.5 rounded-xl border border-surface-container-high bg-surface-container-low text-xs text-on-surface font-black text-primary focus:outline-none focus:border-primary"
                     />
                     <span className="text-xs font-bold px-2 py-2 rounded-xl bg-primary/10 text-primary shrink-0">
-                      Target 90%
+                      0 - 100%
                     </span>
                   </div>
                 </div>
@@ -358,7 +358,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({
                     type="text"
                     value={formData.leetCodeUsername}
                     onChange={(e) => setFormData({ ...formData, leetCodeUsername: e.target.value })}
-                    placeholder="e.g. sri_codes"
+                    placeholder="e.g. your_handle"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-surface-container-high bg-surface-container-low text-xs text-on-surface focus:outline-none focus:border-primary"
                   />
                 </div>

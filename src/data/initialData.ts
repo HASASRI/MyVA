@@ -10,10 +10,10 @@ import {
 } from '../types';
 
 export const initialProfile: UserProfile = {
-  name: 'Sri M.',
-  avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD63FByiqXW5mVbJXXXCt-0voICmmNMjpHfZGIHvfHlNFsjofC1iOrQ7vN-3G_IO4vW8cNXPw-P3AN3oEaHGonJXYjG8ImXYnp3Ro-DHPhUThW1XAjDx64opjc6FLMlVrdR6a5qzJTV6x4uYvFTDTfIpgOFLyk3XrkDoUzqz_1qyCasRTbdpJ9ZBtxvJAZ0Etl8oQq3aChaRT4a0-aYf0QaeDUZ7zl0-V_sc-VSzFwMGOfu6GlGpjlczw',
-  email: 'sri.m@nit.ac.in',
-  rollNo: '2024MCS014',
+  name: 'CSE Student',
+  avatarUrl: 'https://ui-avatars.com/api/?name=MyVA&background=3525cd&color=fff&size=256',
+  email: 'student@myva.edu',
+  rollNo: '2024CSE001',
   college: 'National Institute of Technology / Engineering College',
   degree: 'M.Tech in Computer Science and Engineering',
   degreeType: 'M.Tech (2 Years • 4 Semesters)',
@@ -27,28 +27,28 @@ export const initialProfile: UserProfile = {
   targetCompanyTypes: ['Tier-1 Product Companies (FAANG / Unicorns)', 'High-Growth Tech Startups', 'FinTech'],
   expectedCtcRange: '₹18L - ₹32L LPA',
   secondaryRoles: ['Backend Systems Engineer (Java/Go)', 'Cloud & DevOps Associate', 'AI/ML Systems Engineer'],
-  readinessScore: 90,
+  readinessScore: 0,
   weeklyGoalHours: 18,
-  weeklyLoggedHours: 14,
-  activeSprintTitle: 'M.Tech Campus Placement Season & Thesis Defense • Target June 2026',
+  weeklyLoggedHours: 0,
+  activeSprintTitle: 'Campus Placement Preparation • Set Your Target Sprint',
   nextMilestone: 'Dynamic Programming & React Ecosystem',
-  leetCodeSolved: 142,
-  leetCodeUsername: 'sri_codes',
-  leetCodeRating: 1680,
-  gitHubUsername: 'sri-dev',
-  gitHubCommitsThisWeek: 28,
-  gitHubRepos: 4,
-  hackerRankUsername: 'sri_rank',
-  hackerRankBadge: '5-Star Problem Solving • Gold Badge',
+  leetCodeSolved: 0,
+  leetCodeUsername: '',
+  leetCodeRating: 0,
+  gitHubUsername: '',
+  gitHubCommitsThisWeek: 0,
+  gitHubRepos: 0,
+  hackerRankUsername: '',
+  hackerRankBadge: 'Not Connected Yet',
   codeforcesUsername: '',
-  atsScore: 92,
-  dailyStreakDays: 5,
+  atsScore: 0,
+  dailyStreakDays: 0,
   dailyHours: [
-    { day: 'Mon', hours: 2.5 },
-    { day: 'Tue', hours: 3.0 },
-    { day: 'Wed', hours: 2.0 },
-    { day: 'Thu', hours: 2.5 },
-    { day: 'Today', hours: 2.0, isToday: true },
+    { day: 'Mon', hours: 0 },
+    { day: 'Tue', hours: 0 },
+    { day: 'Wed', hours: 0 },
+    { day: 'Thu', hours: 0 },
+    { day: 'Today', hours: 0, isToday: true },
     { day: 'Sat', hours: 0 },
     { day: 'Sun', hours: 0 }
   ]
@@ -65,7 +65,6 @@ export const initialPlatforms: Platform[] = [
     tagline: 'Industry Standard • Tech Interviews',
     badge: 'Industry Standard',
     isVerified: true,
-    userStats: '142 Solved — Synced',
     officialUrl: 'https://leetcode.com',
     costTier: 'Freemium (Premium $35/mo)',
     relevancyRating: '★★★★★ (Highest)',
@@ -88,7 +87,6 @@ export const initialPlatforms: Platform[] = [
     tagline: 'Beginner Friendly • Campus Drives',
     badge: 'TCS & Infosys Pattern',
     isVerified: true,
-    userStats: 'Gold Badge Problem Solving',
     officialUrl: 'https://www.hackerrank.com',
     costTier: '100% Free for coders',
     relevancyRating: '★★★★☆',
@@ -236,7 +234,6 @@ export const initialPlatforms: Platform[] = [
     tagline: 'Industry Essential • Portfolio',
     badge: 'Must-have for Resumes',
     isVerified: true,
-    userStats: '28 Commits this week • Connected',
     officialUrl: 'https://github.com',
     costTier: 'Free + Student Pack perks',
     relevancyRating: '★★★★★ (Resume Must-have)',
@@ -403,7 +400,7 @@ export const initialCourses: Course[] = [
     title: 'The Complete 2024 Web Development Bootcamp',
     provider: 'Angela Yu',
     platform: 'Udemy',
-    badge: 'In Progress (70%)',
+    badge: 'Popular Track',
     category: 'web',
     difficulty: 'Beginner',
     pricingType: 'Paid',
@@ -413,9 +410,9 @@ export const initialCourses: Course[] = [
     certificateIncluded: true,
     officialUrl: 'https://www.udemy.com/course/the-complete-web-development-bootcamp/',
     description: 'Master HTML, CSS, JavaScript, Node.js, Express, React, PostgreSQL, and Web3 in one complete curriculum.',
-    inProgress: true,
-    progressPercent: 70,
-    nextLesson: 'Building Secure Auth with JWT',
+    inProgress: false,
+    progressPercent: 0,
+    nextLesson: 'Introduction to HTML & Web Fundamentals',
     topics: ['HTML5 & CSS3', 'JavaScript ES6+', 'React.js', 'Node/Express', 'PostgreSQL', 'REST APIs'],
     imageUrl: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80'
   },
@@ -810,13 +807,13 @@ export const initialPrepRounds: PrepRound[] = [
     icon: 'code_blocks',
     description: 'TCS NQT, Infosys InfyTQ, Capgemini pseudo-code, and LeetCode Medium data structures with time constraints.',
     recommendedResources: ['LeetCode Tagged', 'HackerRank OA', 'Live OA Timer Simulator'],
-    stats: '85% Completed for Sri',
+    stats: 'Live OA Simulator Ready',
     isHighlight: true
   },
   {
     number: 3,
     title: 'Technical Interview & Core CS',
-    tag: 'Target Area (65%)',
+    tag: 'Core CS Mastery',
     icon: 'developer_board',
     description: 'In-depth discussions on OS process synchronization, DBMS indexing, Computer Networks (TCP vs UDP), and OOP principles.',
     recommendedResources: ['GeeksforGeeks Core Sheets', 'SQL Query Playground', 'LLD Design Patterns'],
@@ -843,11 +840,11 @@ export const initialPrepRounds: PrepRound[] = [
   {
     number: 6,
     title: 'Resume & ATS Optimization',
-    tag: 'Score: 90%',
+    tag: 'ATS Benchmark',
     icon: 'description',
     description: 'Format resumes for Workday, Greenhouse, and Taleo parsers with quantifiable metric bullet points and active verbs.',
     recommendedResources: ['MyVA ATS Analyzer', 'GitHub Showcase Guide', 'Action Verbs List'],
-    stats: "Sri's Resume: Verified"
+    stats: 'Resume Checklist Ready'
   }
 ];
 
@@ -855,8 +852,8 @@ export const initialRoadmapPhases: RoadmapPhase[] = [
   {
     number: 1,
     title: 'Foundational Programming & DSA',
-    status: 'Completed (100%)',
-    period: 'Completed: Jan 2025',
+    status: 'Upcoming (0%)',
+    period: 'Phase 1 • Weeks 1–6',
     description: 'Core computational mastery, algorithm rigor, and memory management prerequisites required for technical screening rounds.',
     milestones: [
       {
@@ -864,29 +861,29 @@ export const initialRoadmapPhases: RoadmapPhase[] = [
         code: '1.1',
         title: 'C++/Java OOP Concepts',
         description: 'Encapsulation, Polymorphism, Memory allocation, and Exception handling paradigms.',
-        status: 'completed'
+        status: 'upcoming'
       },
       {
         id: 'm1_2',
         code: '1.2',
         title: 'Linear Data Structures',
         description: 'Arrays, Strings, LinkedLists, Stacks, Queues, and Sliding Window techniques.',
-        status: 'completed'
+        status: 'upcoming'
       },
       {
         id: 'm1_3',
         code: '1.3',
-        title: 'Advanced DSA & Problem Solving (140 Solved)',
+        title: 'Advanced DSA & Problem Solving',
         description: 'Binary Trees, BFS/DFS Traversal, Dijkstra Graph shortest path, and dynamic programming memoization.',
-        status: 'completed'
+        status: 'upcoming'
       }
     ]
   },
   {
     number: 2,
     title: 'Modern Web Stack & API Engineering',
-    status: 'In Progress (70%)',
-    period: 'Feb – April 2025',
+    status: 'Upcoming (0%)',
+    period: 'Phase 2 • Weeks 7–14',
     description: 'Full-stack production development capabilities: building end-to-end resilient applications, secure authentication, and relational data architecture.',
     milestones: [
       {
@@ -894,26 +891,26 @@ export const initialRoadmapPhases: RoadmapPhase[] = [
         code: '2.1',
         title: 'Frontend Core',
         description: 'React 18, TypeScript strict typing, Tailwind CSS architecture, and custom hook lifecycle management.',
-        status: 'completed'
+        status: 'upcoming'
       },
       {
         id: 'm2_2',
         code: '2.2',
         title: 'Backend & REST APIs',
         description: 'Node.js/Express, JWT Bearer tokens, bcrypt hashing, error middleware, and sanitization.',
-        status: 'completed'
+        status: 'upcoming'
       },
       {
         id: 'm2_3',
         code: '2.3',
         title: 'State & Data Fetching',
         description: 'TanStack Query (React Query v5) mutation invalidation, optimistic updates, Zustand global client state, and network hydration caching.',
-        status: 'in_progress',
-        estimatedHours: '4 hrs remaining',
-        deadline: 'April 15',
+        status: 'upcoming',
+        estimatedHours: '6 hrs',
+        deadline: 'Phase 2 Target',
         checklist: [
-          { id: 'c1', text: 'Configure QueryClientProvider and custom staleTime cache layers', done: true },
-          { id: 'c2', text: 'Implement useQuery with pagination & infinite scroll hooks', done: true },
+          { id: 'c1', text: 'Configure QueryClientProvider and custom staleTime cache layers', done: false },
+          { id: 'c2', text: 'Implement useQuery with pagination & infinite scroll hooks', done: false },
           { id: 'c3', text: 'Integrate useMutation with optimistic UI rollback on network error', done: false },
           { id: 'c4', text: 'Build persistent auth slice using Zustand persist middleware', done: false }
         ],
@@ -936,7 +933,7 @@ export const initialRoadmapPhases: RoadmapPhase[] = [
   {
     number: 3,
     title: 'System Design, Microservices & Cloud',
-    status: 'Next Up (20%)',
+    status: 'Upcoming (0%)',
     period: 'May – June 2025',
     description: 'Architecture fundamentals, distributed systems concepts, containerization, and AWS continuous deployment workflows.',
     milestones: [
@@ -1016,15 +1013,15 @@ export const initialProjects: Project[] = [
     subtitle: 'Priority Capstone for SDE-1 Cohort',
     domain: 'web',
     tier: 'Intermediate',
-    statusText: 'In Development • 65% Completed',
-    statusPercent: 65,
+    statusText: 'Ready to Start',
+    statusPercent: 0,
     description: 'Collaborative pair programming platform with simultaneous multi-cursor remote execution, WebRTC audio channels, and sandboxed runner environments.',
     recruiterImpact: 'Validates real-time WebSockets, state synchronization, WebRTC audio streaming, and microservice container execution.',
     techStack: ['React 18', 'TypeScript', 'Node.js', 'WebSockets', 'PostgreSQL', 'Tailwind CSS', 'Docker'],
-    githubUrl: 'https://github.com/sri/devconnect',
+    githubUrl: 'https://github.com/myva-career/devconnect',
     previewUrl: '#',
     rfcDocUrl: '#',
-    commitsCount: 28,
+    commitsCount: 0,
     thumbnailUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAmcgJcdr8aqpaNHndmQq_C4VuivvMrebJYPFLxozd33NkaKA21_3TBPCBeD5BojJrgj8PcoTpSEoGy7YxTWvxSbjbAsP6d5zG95IlipfeFPzR_vf9vmiqV3u70Bbc8KDcWRiXpcPAYeUElqV9hgE0RzTYHFecJj_hr1dlswvMTL4s3uAfILgdfg52jU9Vcm_9UxyCjM2fpCqneFumOPfbTfrgWw1yO5motpA6o0twt0TArOWHJl3TJEw',
     architectureDetails: {
       overview: 'DevConnect is architected as an event-driven collaborative workspace. Frontend uses React and Monaco Editor with Operational Transformation via Socket.io. Code execution jobs are sent to an isolated Docker container with strict CPU/memory limits and timeout guards.',
@@ -1044,10 +1041,10 @@ export const initialProjects: Project[] = [
       sampleRepoClone: 'git clone https://github.com/myva-student/devconnect-starter.git\ncd devconnect-starter\nnpm install\nnpm run dev'
     },
     sprintMilestones: [
-      { text: 'WebRTC & Socket.io multi-cursor sync', status: 'done', note: 'Completed • Tested 4 peers' },
-      { text: 'Secure JWT auth with GitHub OAuth', status: 'done', note: 'Completed • Token rotation active' },
-      { text: 'Sandboxed Code Execution API with Docker', status: 'in_progress', note: 'In progress • 3 days remaining' },
-      { text: 'Redis caching for live room states', status: 'pending', note: 'Next up in sprint queue' }
+      { text: 'WebRTC & Socket.io multi-cursor sync', status: 'pending', note: 'Ready to implement' },
+      { text: 'Secure JWT auth with GitHub OAuth', status: 'pending', note: 'Sprint milestone 2' },
+      { text: 'Sandboxed Code Execution API with Docker', status: 'pending', note: 'Sprint milestone 3' },
+      { text: 'Redis caching for live room states', status: 'pending', note: 'Sprint milestone 4' }
     ]
   },
   {
@@ -1057,12 +1054,12 @@ export const initialProjects: Project[] = [
     domain: 'ai',
     tier: 'Advanced',
     isRecruiterMagnet: true,
-    statusText: 'Ready / Verified',
-    statusPercent: 100,
+    statusText: 'Ready to Start',
+    statusPercent: 0,
     description: 'Extracts structured entities from PDF/Word resumes, benchmarks against job descriptions using vector embeddings (FAISS/Pinecone) and LLM scoring.',
-    recruiterImpact: 'Highlighted in 94% of SDE-1 interviews for ML/Backend roles.',
+    recruiterImpact: 'Strong showcase project for SDE-1 interviews in ML/Backend roles.',
     techStack: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'React', 'FAISS'],
-    githubUrl: 'https://github.com/sri/ai-resume-parser',
+    githubUrl: 'https://github.com/myva-career/ai-resume-parser',
     thumbnailUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAzKscuAh1BqIKYnqiGjDoVnNpKnTA1I69A57Z-b5eSi3SUtGzlKJ2ekrot4BPJL1xifNL69I7il9b5iT7dpP4Yrfg0nnXTPFEPh-QVUfFVR1JAhjPN5RTBGEVlCjrr5ZdFKlFtpFMZfg02eZ4FFcciRpCZgld9FCDLrSnBIzGcQjXQ4-Hve2liJNHP7CrBFkQtbyuGLf0WRvtXvrebLnESOEwVl8wLe-p-B4GG5u3Qb-R94hTuJHAwmQ',
     architectureDetails: {
       overview: 'Converts uploaded candidate resumes to standardized JSON using SpaCy NER and text-embedding models. Evaluates similarity against target job descriptions using Cosine Similarity on dense vector embeddings.',
@@ -1088,12 +1085,12 @@ export const initialProjects: Project[] = [
     subtitle: 'Systems & Cloud Infrastructure',
     domain: 'cloud',
     tier: 'Advanced',
-    statusText: 'Architecture Defined',
-    statusPercent: 20,
+    statusText: 'Ready to Start',
+    statusPercent: 0,
     description: 'High-throughput task worker pool processing asynchronous video transcode jobs with Redis pub/sub, exponential retry backoff, and dead-letter queues.',
     recruiterImpact: 'Proves distributed systems knowledge, async concurrency control, and idempotency handling.',
     techStack: ['Go', 'Node.js', 'Redis', 'Docker', 'Prometheus'],
-    githubUrl: 'https://github.com/sri/distributed-queue',
+    githubUrl: 'https://github.com/myva-career/distributed-queue',
     thumbnailUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBiU1HHHwQerNDMZzcdi_jbulNNQTTpZcrKlsTJhKV5w0yzFs5CUDLpIeXqs4hN8Uhng5l2LZtnrWrPzPH_Ooq92fxJzehtR1KUhaOhYcVSkN2L87deMiyvO1MyvzueWehUSs5lnA1FLUx2KjU4WeEIcwoFWDdzgfg5XeN06PzUENQWIhriVIv666WwTcS9gq1VJNW4_4Allo4i2DDFmFSCZRSJl8a6nSB1uLOPVCO3FGi7ukdu3glc8Q',
     architectureDetails: {
       overview: 'A fault-tolerant task queue system written in Go. Clients enqueue JSON payloads over HTTP; workers pull from Redis using reliable queues with heartbeat monitoring.',
@@ -1118,12 +1115,12 @@ export const initialProjects: Project[] = [
     subtitle: 'Full Stack App',
     domain: 'web',
     tier: 'Intermediate',
-    statusText: 'In Development',
-    statusPercent: 50,
+    statusText: 'Ready to Start',
+    statusPercent: 0,
     description: 'Trello-style board with real-time drag-and-drop optimistic UI, role-based workspace permissions, and audit event logs.',
     recruiterImpact: 'Demonstrates clean relational schema design, complex UI state, and auditability.',
     techStack: ['Next.js 14', 'Supabase', 'Tailwind CSS', 'TanStack Query', 'TypeScript'],
-    githubUrl: 'https://github.com/sri/kanban-analytics',
+    githubUrl: 'https://github.com/myva-career/kanban-analytics',
     thumbnailUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAw_WyMIqXJeoy4oVkmoD_OOYlyYpKgbg37HkEhxfLRlHiDkTvmd8c6pFaHtD2OXDeQYkBDRl0K3l8eOID4Fr056gkj7oKrhzSCyLIpeY0NE7SW51mBoIVfeW_Xqx5XJ_zuoIVM6NKSXuffuihZZmgAelvqQsAKLwOhFBcvR1N-aKn2hKp6za9sJQMkikQVmktyw9motnJOfrr5KzQlJc9ioX9n-nLTAYW2wLI6z3JVKopv3wpd0qPUsA',
     architectureDetails: {
       overview: 'A scalable multi-tenant SaaS application allowing team workspaces with row-level security (RLS), drag-and-drop columns, and real-time activity audit trails.',
@@ -1153,7 +1150,7 @@ export const initialProjects: Project[] = [
     description: 'Decoupled order, inventory, and payment microservices with gRPC communication, rate limiting, and centralized JWT validation.',
     recruiterImpact: 'Validates architecture boundaries, microservice communication, and gRPC protocol buffers.',
     techStack: ['Express / NestJS', 'gRPC', 'PostgreSQL', 'Docker Compose', 'Nginx'],
-    githubUrl: 'https://github.com/sri/microservices-gateway',
+    githubUrl: 'https://github.com/myva-career/microservices-gateway',
     thumbnailUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCWFnH4ASvEdDWjs1QI2i5nf-PfdoZj0J36tr30vzMwblC0oe-DmwV7nuq9WCOQIEicG71at2g8gfba8Nmtj6jc2xBB7xYmn3UveC7NBG-GiCgbKxcdbp-gNWWTTwMGRYPSPWv_QcMV8s7v0W3NwLV31LdxnaVQv7eFRlCwMO5lJUzaxJvENJeo09zFTYNXryS_ARrsyNKQ-NKN_v4OIqM9uO6n4cMD5rcA3mdCRxhQ993dhFcLlfGEbg',
     architectureDetails: {
       overview: 'Demonstrates enterprise microservice patterns: API Gateway entrypoint, internal high-speed gRPC communication between services, independent databases per service, and distributed tracing.',
@@ -1178,12 +1175,12 @@ export const initialProjects: Project[] = [
     subtitle: 'Developer Tooling',
     domain: 'devops',
     tier: 'Intermediate',
-    statusText: 'Planned',
-    statusPercent: 10,
+    statusText: 'Ready to Start',
+    statusPercent: 0,
     description: 'In-browser code runner supporting JavaScript/Python with Monaco editor, syntax highlighting, and virtualized file tree.',
     recruiterImpact: 'Highlights deep browser performance knowledge, Web Workers, and WebAssembly integration.',
     techStack: ['React', 'Web Workers', 'Monaco Editor', 'WebAssembly', 'Pyodide'],
-    githubUrl: 'https://github.com/sri/code-playground',
+    githubUrl: 'https://github.com/myva-career/code-playground',
     thumbnailUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBDMngTUT0ygkKKlV79Ya1UXa10AAdpK0VFj2ArCAg4oO7eirA07122KYukRgcbNenFwStPnxUWgCOwtbBuD93s_UiNwlqA5mbRRbULFDgB5hEte8yukSvhbAE6VSQKAwkV0RqMmaPOpsAuJ35uUTGBAdtQtmSyAAkUZx9v3n67ZJOYUJbLFj2Xzd6pv6vvDopEtxrzLkFtaE4ZkibGwcSu-UanEMnL8QuM8xa-DxLrzaYpbZVeB0QGeg',
     architectureDetails: {
       overview: 'Executes untrusted user code safely directly in the browser! Uses Web Workers for isolated JavaScript evaluation and Pyodide (Wasm) for running Python locally without server compute costs.',
@@ -1208,12 +1205,12 @@ export const initialProjects: Project[] = [
     subtitle: 'FinTech Live',
     domain: 'fintech',
     tier: 'Intermediate',
-    statusText: 'In Progress',
-    statusPercent: 40,
+    statusText: 'Ready to Start',
+    statusPercent: 0,
     description: 'Financial dashboard streaming ticker price updates with interactive Chart.js sparklines, profit/loss calculations, and price threshold alert notifications.',
     recruiterImpact: 'Displays handling of high-frequency data streams, math precision, and charting performance.',
     techStack: ['React', 'Finnhub API', 'WebSockets', 'Tailwind CSS', 'Chart.js'],
-    githubUrl: 'https://github.com/sri/crypto-tracker',
+    githubUrl: 'https://github.com/myva-career/crypto-tracker',
     thumbnailUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAnGhEr2bPzorb_efgiHcs93lJicRnaAZc5qZkuZzxOpMSEWZDBdeA5J8bQ88azyAJsB0bwNtPJK5hr8E_i9kfSfiRMyst9ceJs_zJYhlnoiwJs_z-Aw2DeKo8SXvrVnkDMCJHLx8eeFq4Im42N4d5ybVN-pZdW4BdMM6yxIoQ9dxrct_-M3tqIwT3Ky_ehs90ahRtxSOUTElNGYzAI9cNqwLsESl9ftIMdD98znkjvWyOlSJ1Ge9k--A',
     architectureDetails: {
       overview: 'Real-time financial dashboard connecting to Finnhub / Binance WebSocket streams with throttled state re-renders to maintain 60 FPS under continuous market updates.',

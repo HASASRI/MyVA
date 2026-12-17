@@ -56,14 +56,8 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   const [isGenerating, setIsGenerating] = useState(false);
   const [customRoadmap, setCustomRoadmap] = useState<RoadmapResponseData | null>(null);
 
-  // Milestone completion state
-  const [completedMilestones, setCompletedMilestones] = useState<Record<string, boolean>>({
-    'm1_1': true,
-    'm1_2': true,
-    'm1_3': true,
-    'm2_1': true,
-    'm2_2': true,
-  });
+  // Milestone completion state (starts at 0% default)
+  const [completedMilestones, setCompletedMilestones] = useState<Record<string, boolean>>({});
 
   const toggleMilestone = (id: string) => {
     setCompletedMilestones(prev => ({

@@ -15,25 +15,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTab, onOpenAdvisor }) 
           {/* Brand & Mission */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-2 ring-primary/20 shadow-md shadow-primary/20 bg-gradient-to-tr from-primary to-primary-container shrink-0">
+              <div className="h-11 px-3 py-1.5 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center shrink-0">
                 <img 
-                  src="/src/assets/images/myva_logo_1797491805537.jpg" 
+                  src="/assets/aistudio/image_652b7fa3.png" 
                   alt="MyVA Logo" 
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
+                  className="h-full w-auto object-contain"
                 />
               </div>
-              <div>
-                <span className="font-display font-extrabold text-xl tracking-tight text-on-surface">
-                  MyVA
-                </span>
-                <span className="text-[10px] ml-1.5 font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary uppercase">
-                  Career Companion
-                </span>
-              </div>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary uppercase tracking-wider">
+                Career Companion
+              </span>
             </div>
 
             <p className="text-xs text-outline leading-relaxed max-w-sm">
@@ -41,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTab, onOpenAdvisor }) 
             </p>
 
             <div className="pt-1 flex items-center gap-2 text-xs text-outline">
-              <span>Built with precision for CSE engineers • Sri M.</span>
+              <span>Built with precision for CSE engineers • MyVA</span>
             </div>
           </div>
 

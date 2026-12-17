@@ -30,20 +30,20 @@ interface BadgesProps {
 
 export const Badges: React.FC<BadgesProps> = ({
   profile,
-  completedProjectsCount = 2,
+  completedProjectsCount = 0,
   totalProjectsCount = 6,
-  savedResourcesCount = 8,
+  savedResourcesCount = 0,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<BadgeCategory>('all');
   const [activeBadgeModal, setActiveBadgeModal] = useState<Badge | null>(null);
   const [copiedShare, setCopiedShare] = useState(false);
 
   // Derive dynamic achievements from profile & stats
-  const studyHours = profile.weeklyLoggedHours || 14;
-  const leetCodeCount = profile.leetCodeSolved || 142;
-  const streakDays = profile.dailyStreakDays || 5;
-  const atsScore = profile.atsScore || 92;
-  const commitsCount = profile.gitHubCommitsThisWeek || 28;
+  const studyHours = profile.weeklyLoggedHours ?? 0;
+  const leetCodeCount = profile.leetCodeSolved ?? 0;
+  const streakDays = profile.dailyStreakDays ?? 0;
+  const atsScore = profile.atsScore ?? 0;
+  const commitsCount = profile.gitHubCommitsThisWeek ?? 0;
 
   // Build the complete roster of gamified badges
   const badgesList: Badge[] = useMemo(() => {
@@ -101,7 +101,7 @@ export const Badges: React.FC<BadgesProps> = ({
         category: 'projects',
         tier: 'bronze',
         iconName: 'folder',
-        currentValue: Math.max(1, completedProjectsCount),
+        currentValue: completedProjectsCount,
         targetValue: 1,
         unit: 'projects',
         unlocked: completedProjectsCount >= 1,

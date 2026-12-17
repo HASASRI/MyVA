@@ -40,35 +40,53 @@ export default function App() {
   // 1. Current Active Tab
   const [currentTab, setCurrentTab] = useState<TabType>('dashboard');
 
-  // 2. Persistent User Profile
+  // 2. Persistent User Profile (full clean 0% default profile when not signed in or migrating legacy seed)
   const [profile, setProfile] = useState<UserProfile>(() => {
+    const hasResetV2 = (() => {
+      try { return localStorage.getItem('myva_default_reset_v2') === '1'; } catch { return false; }
+    })();
+
+    const clearLegacyDemoProgress = () => {
+      try {
+        localStorage.removeItem('mitra_saved_platforms');
+        localStorage.removeItem('mitra_saved_courses');
+        localStorage.removeItem('mitra_saved_projects');
+        localStorage.removeItem('mitra_course_progress');
+        localStorage.removeItem('mitra_pomodoro_completed');
+        localStorage.removeItem('mitra_pomodoro_minutes');
+      } catch {}
+    };
+
+    if (!getCurrentUser()) {
+      if (!hasResetV2) clearLegacyDemoProgress();
+      try { localStorage.setItem('myva_default_reset_v2', '1'); } catch {}
+      return initialProfile;
+    }
     try {
       const saved = localStorage.getItem('mitra_user_profile');
       if (saved) {
         const parsed = JSON.parse(saved);
-        // If profile had the erroneous 3rd Year / Semester 6, or old B.Tech default
-        if (parsed.year === '3rd Year' || parsed.semester === 'Semester 6' || parsed.degree?.includes('B.Tech in Computer Science')) {
-          return {
-            ...parsed,
-            degree: 'M.Tech in Computer Science and Engineering',
-            degreeType: 'M.Tech (2 Years • 4 Semesters)',
-            programDurationYears: 2,
-            year: '2nd Year (Final Year)',
-            semester: 'Semester 4',
-            rollNo: (parsed.rollNo === '2021BCS041' || !parsed.rollNo) ? '2024MCS014' : parsed.rollNo,
-            graduationDate: 'June 2026',
-            activeSprintTitle: 'M.Tech Campus Placement Season & Thesis Defense • Target June 2026',
-            readinessScore: 90,
-          };
+        const isLegacySeed =
+          !hasResetV2 &&
+          (parsed.name === 'Sri M.' ||
+            parsed.name === 'Sri' ||
+            parsed.email === 'sri.cs2026@nit.edu.in' ||
+            parsed.rollNo === '24CS0142' ||
+            (parsed.leetCodeSolved === 142 && parsed.atsScore === 92) ||
+            (parsed.readinessScore === 90 && parsed.weeklyLoggedHours === 14));
+
+        try { localStorage.setItem('myva_default_reset_v2', '1'); } catch {}
+
+        if (isLegacySeed) {
+          clearLegacyDemoProgress();
+          return initialProfile;
         }
-        // Ensure readinessScore reflects 90% (handling previous cached values like 68, 78, 89)
-        if (!parsed.readinessScore || parsed.readinessScore === 68 || parsed.readinessScore === 78 || parsed.readinessScore === 89 || parsed.readinessScore < 90) {
-          return {
-            ...parsed,
-            readinessScore: 90,
-          };
-        }
-        return parsed;
+
+        return {
+          ...initialProfile,
+          ...parsed,
+          readinessScore: typeof parsed.readinessScore === 'number' ? parsed.readinessScore : 0,
+        };
       }
     } catch (e) {
       console.warn('Could not read user profile from localStorage:', e);
@@ -76,42 +94,42 @@ export default function App() {
     return initialProfile;
   });
 
-  // 3. Saved / Bookmarked Items
+  // 3. Saved / Bookmarked Items (empty by default for fresh users)
   const [savedPlatformIds, setSavedPlatformIds] = useState<string[]>(() => {
+    if (!getCurrentUser()) return [];
     try {
       const saved = localStorage.getItem('mitra_saved_platforms');
       if (saved) return JSON.parse(saved);
     } catch (e) {}
-    return ['leetcode', 'takeuforward', 'github'];
+    return [];
   });
 
   const [savedCourseIds, setSavedCourseIds] = useState<string[]>(() => {
+    if (!getCurrentUser()) return [];
     try {
       const saved = localStorage.getItem('mitra_saved_courses');
       if (saved) return JSON.parse(saved);
     } catch (e) {}
-    return ['web-bootcamp', 'striver-dsa', 'cs50'];
+    return [];
   });
 
   const [savedProjectIds, setSavedProjectIds] = useState<string[]>(() => {
+    if (!getCurrentUser()) return [];
     try {
       const saved = localStorage.getItem('mitra_saved_projects');
       if (saved) return JSON.parse(saved);
     } catch (e) {}
-    return ['devconnect', 'distributed-task-worker'];
+    return [];
   });
 
-  // 4. Course Completion Progress Tracking (Course ID -> percentage)
+  // 4. Course Completion Progress Tracking (empty 0% default)
   const [enrolledCourseProgress, setEnrolledCourseProgress] = useState<Record<string, number>>(() => {
+    if (!getCurrentUser()) return {};
     try {
       const saved = localStorage.getItem('mitra_course_progress');
       if (saved) return JSON.parse(saved);
     } catch (e) {}
-    return {
-      'web-bootcamp': 70,
-      'striver-dsa': 45,
-      'cs50': 90,
-    };
+    return {};
   });
 
   // 5. Modals State
@@ -242,7 +260,7 @@ export default function App() {
         email: user.email || prev.email,
         avatarUrl: user.avatarUrl || prev.avatarUrl,
       }));
-      showToast(`Welcome back, ${user.name}! 🚀`);
+      showToast(`Welcome to MyVA, ${user.name}! 🚀`);
     }
   };
 
@@ -256,6 +274,11 @@ export default function App() {
   const handleSignOut = () => {
     authSignOut();
     setAuthUser(null);
+    setProfile(initialProfile);
+    setSavedPlatformIds([]);
+    setSavedCourseIds([]);
+    setSavedProjectIds([]);
+    setEnrolledCourseProgress({});
     showToast('Signed out of session safely.');
     setAuthContextMessage('Please sign in with Google or create an account to access the platform.');
     setAuthModalOpen(true);
@@ -335,7 +358,7 @@ export default function App() {
           <div className="flex items-center gap-2 max-w-4xl">
             <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
             <span className="hidden sm:inline">
-              Sign in with Google to personalize your campus placement roadmap, lock in 90% placement readiness, and save resources.
+              Sign in with Google to personalize your campus placement roadmap, track your readiness, and save resources.
             </span>
             <span className="sm:hidden">
               Sign in with Google to unlock full placement roadmaps & profile.

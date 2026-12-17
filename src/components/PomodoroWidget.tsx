@@ -52,7 +52,7 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
       const saved = localStorage.getItem('mitra_pomodoro_completed');
       if (saved) return Number(saved);
     } catch (e) {}
-    return 2;
+    return 0;
   });
   const [selectedTask, setSelectedTask] = useState<string>(STUDY_TASKS[0]);
   const [isCustomTask, setIsCustomTask] = useState(false);
@@ -64,7 +64,7 @@ export const PomodoroWidget: React.FC<PomodoroWidgetProps> = ({
       const saved = localStorage.getItem('mitra_pomodoro_minutes');
       if (saved) return Number(saved);
     } catch (e) {}
-    return 50;
+    return 0;
   });
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);

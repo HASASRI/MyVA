@@ -47,40 +47,20 @@ export const Logo: React.FC<LogoProps> = ({
     },
   }[size];
 
+  const heightMap = {
+    sm: 'h-7 px-2 py-1 rounded-lg',
+    md: 'h-10 px-2.5 py-1 rounded-xl',
+    lg: 'h-14 px-3.5 py-1.5 rounded-2xl',
+    xl: 'h-20 px-4 py-2 rounded-2xl',
+  }[size];
+
   const logoMark = (
-    <div className={`relative ${sizeMap.mark} flex-shrink-0 group-hover:scale-105 transition-transform duration-300`}>
-      {/* Ambient gradient glow behind the logo */}
-      <div className={`absolute -inset-0.5 bg-gradient-to-tr from-primary via-indigo-500 to-amber-400 opacity-60 blur-[3px] ${sizeMap.rounded} group-hover:opacity-100 transition-opacity`} />
-      
-      {/* Main emblem container */}
-      <div className={`relative w-full h-full overflow-hidden ${sizeMap.rounded} bg-[#0b1120] border border-white/20 shadow-md shadow-primary/20 flex items-center justify-center`}>
-        <img
-          src="/src/assets/images/myva_logo_1797491805537.jpg"
-          alt="MyVA Logo"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center transform scale-110"
-          onError={(e) => {
-            // Elegant SVG fallback if image cannot be rendered
-            const target = e.currentTarget;
-            target.style.display = 'none';
-            const fallback = target.nextElementSibling as HTMLElement;
-            if (fallback) fallback.style.display = 'flex';
-          }}
-        />
-        {/* SVG Fallback */}
-        <div 
-          style={{ display: 'none' }}
-          className="w-full h-full bg-gradient-to-tr from-[#1e1b4b] to-[#0f172a] items-center justify-center text-white"
-        >
-          <svg viewBox="0 0 40 40" className="w-4/5 h-4/5" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 6L25 15H15L20 6Z" fill="#FBBF24" />
-            <path d="M8 18C13 16 17 17 20 19C23 17 27 16 32 18V32C27 30 23 31 20 33C17 31 13 30 8 32V18Z" stroke="#60A5FA" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20 19V33" stroke="#818CF8" strokeWidth="2" strokeLinecap="round" />
-            <path d="M14 22L12 24L14 26" stroke="#93C5FD" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M26 22L28 24L26 26" stroke="#93C5FD" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      </div>
+    <div className={`relative ${heightMap} bg-white border border-slate-200/90 shadow-sm flex-shrink-0 group-hover:scale-[1.03] group-hover:shadow-md transition-all duration-300 flex items-center justify-center`}>
+      <img
+        src="/assets/aistudio/image_652b7fa3.png"
+        alt="MyVA Logo"
+        className="h-full w-auto object-contain"
+      />
     </div>
   );
 

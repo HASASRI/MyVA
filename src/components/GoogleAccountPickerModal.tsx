@@ -20,18 +20,18 @@ export const GoogleAccountPickerModal: React.FC<GoogleAccountPickerModalProps> =
 
   if (!isOpen) return null;
 
-  // Pre-configured detected Google Accounts (including the user's Google account from metadata)
+  // Pre-configured demo Google Accounts
   const defaultAccounts = [
     {
-      email: 'hasasrihp14@gmail.com',
-      name: 'Sri M.',
-      avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD63FByiqXW5mVbJXXXCt-0voICmmNMjpHfZGIHvfHlNFsjofC1iOrQ7vN-3G_IO4vW8cNXPw-P3AN3oEaHGonJXYjG8ImXYnp3Ro-DHPhUThW1XAjDx64opjc6FLMlVrdR6a5qzJTV6x4uYvFTDTfIpgOFLyk3XrkDoUzqz_1qyCasRTbdpJ9ZBtxvJAZ0Etl8oQq3aChaRT4a0-aYf0QaeDUZ7zl0-V_sc-VSzFwMGOfu6GlGpjlczw',
+      email: 'student.demo@gmail.com',
+      name: 'MyVA Student',
+      avatarUrl: 'https://ui-avatars.com/api/?name=MyVA&background=3525cd&color=fff&size=256',
       badge: 'Primary Account',
     },
     {
-      email: 'sri.m.academic@gmail.com',
-      name: 'Sri M. (Academic)',
-      avatarUrl: 'https://ui-avatars.com/api/?name=Sri+M&background=3525cd&color=fff&size=256',
+      email: 'campus.scholar@gmail.com',
+      name: 'CSE Scholar',
+      avatarUrl: 'https://ui-avatars.com/api/?name=CSE+Scholar&background=0f766e&color=fff&size=256',
       badge: 'Student Workspace',
     }
   ];
@@ -198,7 +198,7 @@ export const GoogleAccountPickerModal: React.FC<GoogleAccountPickerModalProps> =
                   type="text"
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
-                  placeholder="e.g. Sri M."
+                  placeholder="e.g. Alex Kumar"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-surface-container-high text-xs text-on-surface focus:outline-none focus:border-primary"
                 />
               </div>

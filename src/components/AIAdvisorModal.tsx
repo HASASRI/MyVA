@@ -99,20 +99,16 @@ export const AIAdvisorModal: React.FC<AIAdvisorModalProps> = ({
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-surface-container-high bg-gradient-to-r from-purple-700 to-primary text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="relative w-11 h-11 rounded-2xl overflow-hidden ring-2 ring-white/30 shadow-md bg-white/10 shrink-0">
+            <div className="h-10 px-2.5 py-1 rounded-2xl bg-white ring-2 ring-white/30 shadow-md flex items-center justify-center shrink-0">
               <img 
-                src="/src/assets/images/myva_logo_1797491805537.jpg" 
+                src="/assets/aistudio/image_652b7fa3.png" 
                 alt="MyVA Logo" 
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
+                className="h-full w-auto object-contain"
               />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h3 className="font-display font-bold text-base">MyVA AI Career Coach</h3>
+                <h3 className="font-display font-bold text-base">AI Career Coach</h3>
                 <span className="text-[10px] font-extrabold px-1.5 py-0.2 rounded-full bg-white/20 text-amber-200">
                   ONLINE
                 </span>

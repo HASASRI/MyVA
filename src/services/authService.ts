@@ -24,10 +24,10 @@ const seedDefaultAccounts = (): StoredAccount[] => {
   return [
     {
       id: 'usr_google_default',
-      email: 'hasasrihp14@gmail.com',
-      name: 'Sri M.',
+      email: 'student.demo@gmail.com',
+      name: 'MyVA Student',
       provider: 'google',
-      avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD63FByiqXW5mVbJXXXCt-0voICmmNMjpHfZGIHvfHlNFsjofC1iOrQ7vN-3G_IO4vW8cNXPw-P3AN3oEaHGonJXYjG8ImXYnp3Ro-DHPhUThW1XAjDx64opjc6FLMlVrdR6a5qzJTV6x4uYvFTDTfIpgOFLyk3XrkDoUzqz_1qyCasRTbdpJ9ZBtxvJAZ0Etl8oQq3aChaRT4a0-aYf0QaeDUZ7zl0-V_sc-VSzFwMGOfu6GlGpjlczw',
+      avatarUrl: 'https://ui-avatars.com/api/?name=MyVA&background=3525cd&color=fff&size=256',
       isEmailVerified: true,
       hasCompletedProfile: true,
       twoFactorEnabled: false,
@@ -37,10 +37,10 @@ const seedDefaultAccounts = (): StoredAccount[] => {
     {
       id: 'usr_demo_student',
       email: 'student@myva.edu',
-      name: 'Sri M.',
+      name: 'CSE Student',
       passwordHash: 'Demo@2026', // sample password
       provider: 'email',
-      avatarUrl: 'https://ui-avatars.com/api/?name=Sri+M&background=3525cd&color=fff&size=256',
+      avatarUrl: 'https://ui-avatars.com/api/?name=CSE+Student&background=3525cd&color=fff&size=256',
       isEmailVerified: true,
       hasCompletedProfile: true,
       twoFactorEnabled: false,
@@ -53,7 +53,12 @@ const seedDefaultAccounts = (): StoredAccount[] => {
 const getStoredAccounts = (): StoredAccount[] => {
   try {
     const raw = localStorage.getItem(REGISTERED_ACCOUNTS_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed: StoredAccount[] = JSON.parse(raw);
+      return parsed.map((acc) =>
+        acc.name === 'Sri M.' ? { ...acc, name: 'Sri' } : acc
+      );
+    }
   } catch (e) {}
   const seeded = seedDefaultAccounts();
   saveStoredAccounts(seeded);
@@ -122,6 +127,10 @@ export const getCurrentUser = (): AuthUser | null => {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.email) {
+        if (parsed.name === 'Sri M.') {
+          parsed.name = 'Sri';
+          localStorage.setItem(AUTH_USER_KEY, JSON.stringify(parsed));
+        }
         return parsed;
       }
     }
@@ -141,7 +150,7 @@ export const setCurrentUser = (user: AuthUser | null) => {
 
 // 1. Google Sign-In
 export const signInWithGoogle = (accountInfo?: { email: string; name: string; avatarUrl?: string }): AuthUser => {
-  const email = (accountInfo?.email || 'hasasrihp14@gmail.com').trim().toLowerCase();
+  const email = (accountInfo?.email || 'student.demo@gmail.com').trim().toLowerCase();
   const name = accountInfo?.name || (email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()));
   const avatarUrl = accountInfo?.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=3525cd&color=fff&size=256`;
 

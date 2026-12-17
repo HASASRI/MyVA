@@ -385,7 +385,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     <span className="font-bold text-on-surface">LeetCode</span>
                     <span className="font-extrabold text-amber-600">{profile.leetCodeSolved} Solved</span>
                   </div>
-                  <p className="text-outline">@{profile.leetCodeUsername} • Rating: {profile.leetCodeRating}</p>
+                  <p className="text-outline">
+                    {profile.leetCodeUsername
+                      ? `@${profile.leetCodeUsername} • Rating: ${profile.leetCodeRating || 0}`
+                      : 'Not connected yet'}
+                  </p>
                 </div>
 
                 {/* GitHub */}
@@ -394,15 +398,23 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     <span className="font-bold text-on-surface">GitHub</span>
                     <span className="font-extrabold text-emerald-600">{profile.gitHubCommitsThisWeek} Commits</span>
                   </div>
-                  <p className="text-outline">@{profile.gitHubUsername} • {profile.gitHubRepos} Public Repos</p>
+                  <p className="text-outline">
+                    {profile.gitHubUsername
+                      ? `@${profile.gitHubUsername} • ${profile.gitHubRepos} Public Repos`
+                      : 'Not connected yet'}
+                  </p>
                 </div>
 
                 {/* HackerRank */}
                 <div className="p-3.5 rounded-2xl bg-surface-container-low border border-surface-container-high space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-on-surface">HackerRank</span>
-                    <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">
-                      Gold
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      profile.hackerRankUsername
+                        ? 'text-indigo-700 bg-indigo-50'
+                        : 'text-stone-600 bg-stone-100'
+                    }`}>
+                      {profile.hackerRankUsername ? 'Connected' : 'Not Connected'}
                     </span>
                   </div>
                   <p className="text-outline">{profile.hackerRankBadge}</p>
@@ -459,8 +471,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
                       <p className="font-bold text-xs text-on-surface truncate">10 Hours Studied</p>
-                      <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                        Unlocked
+                      <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                        profile.weeklyLoggedHours >= 10
+                          ? 'text-emerald-700 bg-emerald-50'
+                          : 'text-stone-500 bg-stone-100'
+                      }`}>
+                        {profile.weeklyLoggedHours >= 10 ? 'Unlocked' : `${profile.weeklyLoggedHours} / 10h`}
                       </span>
                     </div>
                     <p className="text-[11px] text-outline truncate">{profile.weeklyLoggedHours} hrs logged this week</p>
@@ -475,10 +491,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     <div className="flex items-center justify-between">
                       <p className="font-bold text-xs text-on-surface truncate">5 Projects Completed</p>
                       <span className="text-[10px] font-semibold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full">
-                        2 / 5 Shipped
+                        {projects.filter(p => p.statusPercent === 100).length} / 5 Shipped
                       </span>
                     </div>
-                    <p className="text-[11px] text-outline truncate">3 more to unlock FAANG badge</p>
+                    <p className="text-[11px] text-outline truncate">
+                      {Math.max(0, 5 - projects.filter(p => p.statusPercent === 100).length)} more to unlock portfolio badge
+                    </p>
                   </div>
                 </div>
 
@@ -493,7 +511,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                         {profile.leetCodeSolved} / 150
                       </span>
                     </div>
-                    <p className="text-[11px] text-outline truncate">8 more problems to Gold badge</p>
+                    <p className="text-[11px] text-outline truncate">
+                      {Math.max(0, 150 - profile.leetCodeSolved)} more problems to Gold badge
+                    </p>
                   </div>
                 </div>
               </div>
@@ -523,7 +543,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       {activeTab === 'badges' && (
         <Badges 
           profile={profile}
-          completedProjectsCount={2}
+          completedProjectsCount={projects.filter(p => p.statusPercent === 100).length}
           totalProjectsCount={projects.length}
           savedResourcesCount={savedPlatformIds.length + savedCourseIds.length + savedProjectIds.length}
         />

@@ -1,7 +1,7 @@
 # MyVA — Your Career Companion
 
 <p align="center">
-  <img src="src/assets/images/myva_logo_1797491805537.jpg" alt="MyVA Logo" width="110" />
+  <img src="public/assets/aistudio/image_652b7fa3.png" alt="MyVA Logo" width="220" />
 </p>
 
 <p align="center">
@@ -18,14 +18,77 @@
 
 ---
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Features & App Modules](#features--app-modules)
+  - [1. Dashboard](#1-dashboard)
+  - [2. Platforms Directory](#2-platforms-directory)
+  - [3. Curated Courses](#3-curated-courses)
+  - [4. Placements & Live India Tech Jobs](#4-placements--live-india-tech-jobs)
+  - [5. Career Roadmap](#5-career-roadmap)
+  - [6. Capstone Projects](#6-capstone-projects)
+  - [7. My Profile, Resume Builder & Badges](#7-my-profile-resume-builder--badges)
+  - [8. Authentication & Account Security](#8-authentication--account-security)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+
+---
+
 ## Overview
 
-**MyVA — Your Career Companion** helps Computer Science & IT students (B.Tech / M.Tech) eliminate career confusion and prepare systematically for campus placements and off-campus SDE roles across India.
+**MyVA — Your Career Companion** helps Computer Science & IT students (B.Tech, M.Tech, MCA, BCA, B.Sc) eliminate career confusion and prepare systematically for campus placements and off-campus SDE roles across India. Every new account starts cleanly from a **0% fresh default** state and tracks authentic progress across DSA, study hours, courses, capstone projects, ATS resume readiness, and India job drives.
 
-### Key Highlights
+---
 
-- **Secure Auth & Onboarding**: Continue with Google account picker, Email/Password sign-in & signup, OTP-based Forgot Password recovery, 2FA/audit security logs, and guided student profile setup.
-- **Live Auto-Updating India Tech Job Drives**: Pulls 100% India-only tech openings directly from official company career boards (**Greenhouse**, **Lever**, **SmartRecruiters**) and **LinkedIn India**, auto-refreshing every 5 minutes with dedicated city filters for:
+## Features & App Modules
+
+### 1. Dashboard
+
+The **Dashboard** brings your entire placement workflow into one command center:
+
+- **Placement Readiness Card**: Starts cleanly at `0% (Fresh Start)` and tracks `LC Solved`, `ATS Score (/100)`, and weekly study hours.
+- **Quick Access Shortcuts**: One-click jump cards to Coding Practice, Curated Courses, Campus Drives, Career Roadmap, Capstone Projects, and ATS Resume.
+- **Roadmap Sprint Preview**: Displays your current phase milestones directly on the home workspace.
+- **Pomodoro Study Timer**: Built-in 25m/5m/15m/50m focus timer with task selection, session counter, audio chime toggle, and automatic weekly study hour logging.
+- **Practice Activity & Coding Sync**: 7-day study bar chart, daily streak counter, and LeetCode / GitHub connection status cards.
+- **Live India Job Drives & Daily DSA Challenge**: Real-time India openings feed preview paired with a daily LeetCode interview problem and MyVA AI mentor widget.
+
+![MyVA Dashboard](docs/screenshots/dashboard.png)
+
+---
+
+### 2. Platforms Directory
+
+Stop guessing where to practice or build—browse **16 verified learning, coding, and developer platforms**:
+
+- **Category & Difficulty Filters**: Filter across *Coding & Practice*, *Learning & Tutorials*, *Development & IDEs*, *Cloud*, *AI & Data Science*, and *Interview Prep*, or search by skill/tool.
+- **Side-by-Side Platform Comparison**: Compare platforms (LeetCode, HackerRank, Codeforces, CodeChef, GeeksforGeeks, freeCodeCamp, NeetCode, W3Schools, GitHub, etc.) by cost tier, difficulty, career target, and relevancy rating.
+- **Bookmarks & Official Links**: Save favorite platforms to your profile and launch verified official portals in one click.
+
+![Platforms Directory](docs/screenshots/platforms.png)
+
+---
+
+### 3. Curated Courses
+
+A verified catalog of **12 CS/IT courses** across every placement specialization:
+
+- **Explore by Specialization**: Filter by *DSA & Coding*, *Web Dev*, *Python / Java*, *AI / ML*, *Cloud / DevOps*, *SQL & Systems*, and *Placement OA*.
+- **AI Course Matcher**: Personalized course recommendations tailored to your skill gaps and career goal.
+- **Transparent Pricing & Progress Tracking**: Clear labels for `100% Free`, `Free to Audit`, and `Paid` courses with interactive completion tracking in your profile.
+
+![Curated Courses](docs/screenshots/courses.png)
+
+---
+
+### 4. Placements & Live India Tech Jobs
+
+A dedicated **Campus & Off-Campus Placement Command Center** focused exclusively on the Indian tech ecosystem:
+
+- **Live Auto-Updating India Tech Job Openings**: Streams **100% India-verified** tech, SDE, intern, AI/ML, and cloud roles every 5 minutes from **Greenhouse**, **Lever**, **SmartRecruiters**, and **LinkedIn India** with strict India location filtering.
+- **Dedicated Indian Tech Hub Filters**:
   - **Hyderabad**
   - **Bengaluru**
   - **Chennai**
@@ -34,37 +97,76 @@
   - **Mumbai**
   - **Delhi NCR**
   - **Remote (India)**
-- **Personalized AI Career Mentor & Roadmap Generator**: Powered by the Gemini API (`@google/genai`) on the Express backend to generate tailored 4-phase SDE roadmaps, evaluate mock interview answers with STAR scoring, and answer placement queries.
-- **Placement Readiness & Analytics**: Live placement readiness meter (`90%`), daily DSA practice tracker, Pomodoro study timer, LeetCode & GitHub stats cards, and interactive company OA pattern mocks.
-- **ATS Resume Checker, Courses & Capstone Projects**: Curated CSE/IT learning platforms, trackable courses, and resume-ready capstone project blueprints.
-
----
-
-## Screenshots
-
-### 1. Career Dashboard & Readiness Overview
-Track placement readiness, active sprint milestones, Pomodoro focus sessions, coding streaks, and live India job drives in one unified workspace.
-
-![MyVA Dashboard](docs/screenshots/dashboard.png)
-
----
-
-### 2. Live India Tech Job Openings (City-Wise Hub)
-Filter verified tech, AI/ML, cloud, and fresher/intern openings across **Hyderabad, Bengaluru, Chennai, Pune, Pondicherry, Mumbai, Delhi NCR, and Remote (India)**—updated automatically every 5 minutes.
+- **Role Category Filters & Search**: Filter by *Software / Full-Stack*, *Entry / Intern / SDE-1*, *AI & Data*, or *Cloud & DevOps*.
+- **Full Interview Prep Suite**:
+  - **Active Campus Drives & Deadlines** (TCS NQT, Google STEP, Amazon WOW, etc.)
+  - **Interactive Placement Mock Test** (timed aptitude & technical quiz simulator)
+  - **Company OA Patterns** (TCS, Infosys, Amazon, Razorpay, etc.)
+  - **Round-by-Round Prep Guide**
+  - **AI Mock Interviewer** with Gemini STAR evaluation
+  - **ATS Resume Checklist**
 
 ![Live India Tech Job Openings](docs/screenshots/placements-india.png)
 
 ---
 
-### 3. AI Career Roadmap Generator
-Generate a customized 4-phase learning progression based on degree program, branch, current coding comfort, target SDE role, and weekly study hours.
+### 5. Career Roadmap
+
+Eliminate uncertainty with a structured **4-Phase SDE Career Progression**:
+
+- **AI Roadmap Generator**: Answer 7 quick inputs (*Degree Program*, *Engineering Branch*, *Current Year*, *Coding Comfort*, *Primary Career Goal*, *Weekly Study Hours*, and *Existing Skills*) to generate a custom semester-by-semester plan via Gemini AI.
+- **Interactive 4-Phase Timeline**:
+  - **Phase 1**: Foundational Programming & DSA
+  - **Phase 2**: Modern Web Stack & API Engineering
+  - **Phase 3**: System Design, Microservices & Cloud
+  - **Phase 4**: Mock Assessments, Placement Sprints & Capstone
+- **Milestone Completion Tracking**: Starts at `0%` (`0 / 3`, `0 / 4`) and updates dynamically as you check off milestones.
 
 ![Personalized Career Roadmap](docs/screenshots/roadmap.png)
 
 ---
 
-### 4. Secure Authentication & Account Protection
-Access-gated workspace featuring Google Sign-In, Email/Password auth, Forgot Password OTP verification, and account security controls.
+### 6. Capstone Projects
+
+Move beyond basic clones with **7 recruiter-ready system engineering blueprints**:
+
+- **Blueprint Catalog**:
+  - *DevConnect — Real-Time Peer Coding Platform*
+  - *AI Resume Parser & ATS Match Score Engine*
+  - *Distributed Task Queue & Background Worker*
+  - *Multi-Tenant Collaborative Kanban & Analytics*
+  - *Microservices E-Commerce API Gateway*
+  - *Browser-Based Code Playground & Compiler Sandbox*
+  - *Crypto & Stock Portfolio Tracker with WebSockets*
+- **Deep-Dive Architecture Modals**: Inspect system architecture overviews, key components, step-by-step build instructions, starter git clone commands, recruiter impact notes, and one-click resume bullet copy.
+- **Domain & Difficulty Filters**: Filter across *Web & Full Stack*, *Cloud & Distributed*, *AI & Data Science*, and *FinTech & Real-Time*.
+
+![Capstone Projects Hub](docs/screenshots/projects.png)
+
+---
+
+### 7. My Profile, Resume Builder & Badges
+
+Manage your entire student engineering identity from one profile workspace:
+
+- **Overview & Academic Profile**: Manage institution, degree program, semester, CGPA, target graduation, primary/secondary career roles, and expected CTC range, plus upload custom profile avatars.
+- **Connected Profiles & Weekly Target**: Link LeetCode, GitHub, and HackerRank handles and track weekly study goals (`0 / 18 hrs`).
+- **ATS-Optimized Resume Builder**: Live single-page technical resume editor & preview (Workday/Greenhouse compliant), copy-as-plain-text, Print/Save PDF, and real-time Gemini **ATS Audit** scoring (`/100`) with matched/missing keyword insights.
+- **Badges & Achievements Hub**: Gamified XP and milestone badges across Study Hours, Projects Shipped, DSA Solved, Streaks, and Placement Readiness—dynamically unlocked from your real activity.
+- **Saved Resources & Security**: Manage bookmarked platforms, tracked courses, saved capstone projects, password changes, 2FA OTP settings, and session logs.
+
+![Student Profile Overview](docs/screenshots/profile.png)
+
+---
+
+### 8. Authentication & Account Security
+
+Access-protected workspace featuring:
+
+- **Continue with Google** account picker for instant onboarding
+- **Email & Password** sign-in and registration
+- **OTP Forgot Password** recovery flow
+- **2FA / Security Audit Logs** in Profile Settings
 
 ![MyVA Sign In Modal](docs/screenshots/auth-login.png)
 
@@ -86,14 +188,15 @@ Access-gated workspace featuring Google Sign-In, Email/Password auth, Forgot Pas
 ```text
 ├── server.ts                  # Express backend, Gemini AI endpoints & /api/jobs/live India aggregator
 ├── index.html                 # App entry HTML & metadata
+├── public/assets/aistudio/    # Brand logo assets
 ├── src/
-│   ├── App.tsx                # Root workspace shell, auth gate & 5-min live jobs polling
+│   ├── App.tsx                # Root workspace shell, auth gate, 0% default state & 5-min live jobs polling
 │   ├── types/                 # TypeScript interfaces (LiveJobDrive, IndiaJobCity, UserProfile, etc.)
 │   ├── services/              # aiService.ts, authService.ts, jobsService.ts
-│   ├── data/                  # Curated platforms, courses, campus portals & placement questions
-│   └── components/            # Dashboard, Placements, Roadmap, Courses, Projects, Auth & Profile views
+│   ├── data/                  # Curated platforms, courses, campus portals, roadmaps, projects & OA patterns
+│   └── components/            # Dashboard, Platforms, Courses, Placements, Roadmap, Projects, Resume, Badges & Auth views
 └── docs/
-    └── screenshots/           # Application screenshots for documentation
+    └── screenshots/           # Full application screenshots for every tab & modal
 ```
 
 ---
@@ -102,7 +205,7 @@ Access-gated workspace featuring Google Sign-In, Email/Password auth, Forgot Pas
 
 ### Prerequisites
 - Node.js 18+
-- A Gemini API key (`GEMINI_API_KEY`) for AI Mentor, Roadmap Generator, and Mock Interview evaluation (optional fallback responses included if omitted)
+- A Gemini API key (`GEMINI_API_KEY`) for AI Mentor, Roadmap Generator, ATS Resume Scanner, and Mock Interview evaluation (optional fallback responses included if omitted)
 
 ### Installation & Local Development
 

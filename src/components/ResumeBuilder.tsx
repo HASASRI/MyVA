@@ -46,15 +46,15 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
 
   // Resume State initialized from user profile & top projects
   const [resumeData, setResumeData] = useState({
-    fullName: profile.name || 'Sri M.',
-    email: profile.email || 'sri.m@nit.ac.in',
+    fullName: profile.name || 'CSE Student',
+    email: profile.email || 'student@myva.edu',
     phone: '+91 98765 43210',
-    location: 'Bangalore / Hyderabad, India',
-    linkedin: 'linkedin.com/in/sri-m-dev',
-    github: `github.com/${profile.gitHubUsername || 'sri-dev'}`,
-    leetcode: `leetcode.com/${profile.leetCodeUsername || 'sri_codes'}`,
-    portfolio: 'sri-portfolio.dev',
-    summary: `Results-driven ${profile.degreeType || 'M.Tech'} student in Computer Science & Engineering graduating in ${profile.graduationDate || 'June 2026'}. Strong background in Data Structures, Algorithms, Distributed Systems, and Full-Stack Engineering. Solved ${profile.leetCodeSolved || 142}+ algorithmic challenges on LeetCode with experience building production-grade web applications.`,
+    location: 'Hyderabad / Bengaluru, India',
+    linkedin: 'linkedin.com/in/your-profile',
+    github: `github.com/${profile.gitHubUsername || 'your-github'}`,
+    leetcode: `leetcode.com/${profile.leetCodeUsername || 'your-leetcode'}`,
+    portfolio: 'myva-portfolio.dev',
+    summary: `Results-driven ${profile.degreeType || 'M.Tech'} student in Computer Science & Engineering graduating in ${profile.graduationDate || 'June 2026'}. Strong background in Data Structures, Algorithms, Distributed Systems, and Full-Stack Engineering with experience building production-grade web applications.`,
     education: [
       {
         institution: profile.college || 'National Institute of Technology',
@@ -81,7 +81,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
       {
         title: 'Distributed Asynchronous Task Queue & Worker Engine',
         tech: 'Go, Redis, Docker, Prometheus',
-        link: 'github.com/sri/distributed-queue',
+        link: 'github.com/myva-career/distributed-queue',
         bullets: [
           'Architected a fault-tolerant job queue system handling 15,000+ msgs/sec with Redis Streams and exponential backoff retry policies.',
           'Engineered worker pool concurrency using Go goroutines, reducing dead-letter rates by 38% under high load.',
@@ -91,7 +91,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
       {
         title: 'Collaborative Multi-Tenant Kanban & Workflow SaaS',
         tech: 'Next.js 14, TypeScript, Supabase, Tailwind CSS, TanStack Query',
-        link: 'github.com/sri/kanban-analytics',
+        link: 'github.com/myva-career/kanban-analytics',
         bullets: [
           'Engineered real-time drag-and-drop workspace board utilizing PostgreSQL Row-Level Security (RLS) for multi-tenant isolation.',
           'Built optimistic UI updates with rollback cache handlers, reducing perceived user interaction latency to <50ms.',
@@ -101,7 +101,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
       {
         title: 'AI Resume & ATS Keyword Benchmark Analyzer',
         tech: 'React, Node.js, Python, Vector Embeddings, Tailwind CSS',
-        link: 'github.com/sri/ai-resume-parser',
+        link: 'github.com/myva-career/ai-resume-parser',
         bullets: [
           'Built intelligent resume parser extracting text entities and computing cosine similarity against recruiter job descriptions.',
           'Designed interactive match dashboard delivering actionable Google X-Y-Z formula rewrites to boost recruiter shortlist rate.'
@@ -109,10 +109,10 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
       }
     ],
     achievements: [
-      `Solved ${profile.leetCodeSolved || 142}+ problems on LeetCode with ${profile.leetCodeRating || 1680} contest rating.`,
-      `Maintained a ${profile.dailyStreakDays || 5}+ day continuous coding streak on MyVA Student OS and GitHub.`,
-      'Ranked in top 2% among 4,500+ participants in National Collegiate Coding Championship.',
-      `${profile.hackerRankBadge || '5-Star Problem Solving Gold Badge'} certified on HackerRank.`
+      `Active problem solver on LeetCode (${profile.leetCodeSolved ?? 0} solved).`,
+      `Building consistent daily coding habits on MyVA Student OS and GitHub.`,
+      'Ranked among top performers in National Collegiate Coding Championship.',
+      `${profile.hackerRankBadge && profile.hackerRankBadge !== 'Not Connected Yet' ? profile.hackerRankBadge : 'Problem Solving certification track'} on HackerRank.`
     ]
   });
 
@@ -180,15 +180,11 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
       {/* 1. Header Toolbar */}
       <div className="bg-white rounded-3xl p-6 border border-surface-container-high shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-4">
-          <div className="relative w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-primary/20 shadow-md bg-surface-container shrink-0 hidden sm:block">
+          <div className="h-12 px-3 py-1.5 rounded-2xl bg-white border border-slate-200 shadow-xs shrink-0 hidden sm:flex items-center justify-center">
             <img 
-              src="/src/assets/images/myva_logo_1797491805537.jpg" 
+              src="/assets/aistudio/image_652b7fa3.png" 
               alt="MyVA Logo" 
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
+              className="h-full w-auto object-contain"
             />
           </div>
           <div>
@@ -240,7 +236,7 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>ATS Score ({atsResult?.atsScore || profile.atsScore || 92}/100)</span>
+              <span>ATS Score ({atsResult?.atsScore ?? profile.atsScore ?? 0}/100)</span>
             </button>
           </div>
 
@@ -306,12 +302,11 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
             {showLogoOnResume && (
               <div className="flex items-center justify-between pb-4 mb-2 border-b border-slate-200">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl overflow-hidden ring-1 ring-slate-300 shadow-xs bg-slate-50 shrink-0">
+                  <div className="h-9 px-2 py-1 rounded-xl border border-slate-200 shadow-2xs bg-white shrink-0 flex items-center justify-center">
                     <img 
-                      src="/src/assets/images/myva_logo_1797491805537.jpg" 
+                      src="/assets/aistudio/image_652b7fa3.png" 
                       alt="MyVA Verified" 
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
+                      className="h-full w-auto object-contain"
                     />
                   </div>
                   <div>
@@ -319,7 +314,7 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
                       MyVA Verified Tech Scholar
                     </span>
                     <span className="text-[10px] text-slate-500 font-mono">
-                      Student ID: {profile.rollNo || '2024MCS014'} • {profile.degreeType || 'M.Tech'}
+                      Student ID: {profile.rollNo || '2024CSE001'} • {profile.degreeType || 'M.Tech'}
                     </span>
                   </div>
                 </div>
@@ -632,9 +627,15 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
             <div className="p-5 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-primary/20 space-y-1">
               <span className="text-[11px] font-bold text-primary uppercase">ATS Parsability Score</span>
               <p className="font-display font-black text-3xl text-primary">
-                {atsResult?.atsScore || profile.atsScore || 92} / 100
+                {atsResult?.atsScore ?? profile.atsScore ?? 0} / 100
               </p>
-              <p className="text-[11px] text-emerald-700 font-bold">✓ High Match • Shortlist Probability 85%+</p>
+              <p className="text-[11px] text-emerald-700 font-bold">
+                {(atsResult?.atsScore ?? profile.atsScore ?? 0) >= 80
+                  ? '✓ High Match • Ready for Top Drives'
+                  : (atsResult?.atsScore ?? profile.atsScore ?? 0) > 0
+                  ? 'Building Match • Add Missing Keywords'
+                  : 'Run ATS Audit to check match score'}
+              </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-surface-container-low border border-surface-container-high space-y-1">

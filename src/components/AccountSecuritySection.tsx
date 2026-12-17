@@ -214,10 +214,10 @@ export const AccountSecuritySection: React.FC<AccountSecuritySectionProps> = ({
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="flex items-baseline gap-2 pt-1">
-            <span className="font-display text-3xl font-black text-emerald-900">
-              96%
+            <span className="font-display text-2xl font-black text-emerald-900">
+              {twoFactorEnabled ? '2FA Enabled' : 'Protected'}
             </span>
-            <span className="text-xs font-bold text-emerald-700">Excellent Protection</span>
+            <span className="text-xs font-bold text-emerald-700">Active Session</span>
           </div>
           <p className="text-[11px] text-emerald-800/80">
             Encrypted session, SSL TLS 1.3, profile data verified.

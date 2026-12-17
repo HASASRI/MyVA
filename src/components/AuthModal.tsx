@@ -236,16 +236,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </button>
 
             <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-xl overflow-hidden bg-white/20 backdrop-blur-xs flex items-center justify-center text-white font-bold text-xs ring-1 ring-white/30">
+              <div className="h-9 px-2.5 py-1 rounded-xl bg-white shadow-md ring-1 ring-white/40 flex items-center justify-center shrink-0">
                 <img
-                  src="/src/assets/images/myva_logo_1797491805537.jpg"
+                  src="/assets/aistudio/image_652b7fa3.png"
                   alt="MyVA Logo"
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
+                  className="h-full w-auto object-contain"
                 />
               </div>
-              <span className="font-display font-extrabold text-base tracking-tight">
-                MyVA Career & Placement Hub
+              <span className="font-display font-extrabold text-sm sm:text-base tracking-tight">
+                Career &amp; Placement Hub
               </span>
             </div>
 
@@ -370,7 +369,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. hasasrihp14@gmail.com"
+                      placeholder="e.g. student@university.edu"
                       required
                       className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-surface-container-high bg-surface-container-low focus:bg-white text-xs text-on-surface focus:outline-none focus:border-primary transition-colors"
                     />
@@ -464,7 +463,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Sri M."
+                      placeholder="e.g. Alex Kumar"
                       required
                       className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-surface-container-high bg-surface-container-low focus:bg-white text-xs text-on-surface focus:outline-none focus:border-primary transition-colors"
                     />
@@ -481,7 +480,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. hasasrihp14@gmail.com"
+                      placeholder="e.g. student@university.edu"
                       required
                       className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-surface-container-high bg-surface-container-low focus:bg-white text-xs text-on-surface focus:outline-none focus:border-primary transition-colors"
                     />
@@ -621,7 +620,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           type="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="e.g. hasasrihp14@gmail.com"
+                          placeholder="e.g. student@university.edu"
                           required
                           autoFocus
                           className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-surface-container-high bg-surface-container-low focus:bg-white text-xs text-on-surface focus:outline-none focus:border-primary transition-colors"
