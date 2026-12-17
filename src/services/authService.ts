@@ -36,7 +36,7 @@ const seedDefaultAccounts = (): StoredAccount[] => {
     },
     {
       id: 'usr_demo_student',
-      email: 'student@mitra.edu',
+      email: 'student@myva.edu',
       name: 'Sri M.',
       passwordHash: 'Demo@2026', // sample password
       provider: 'email',

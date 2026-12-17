@@ -584,7 +584,7 @@ export const initialCourses: Course[] = [
   {
     id: 'quant-aptitude',
     title: 'Complete Quantitative Aptitude for Campus Placements',
-    provider: 'PrepInsta / Mitra Verified',
+    provider: 'PrepInsta / MyVA Verified',
     platform: 'PrepInsta',
     badge: 'Campus Standard',
     category: 'aptitude',
@@ -846,7 +846,7 @@ export const initialPrepRounds: PrepRound[] = [
     tag: 'Score: 90%',
     icon: 'description',
     description: 'Format resumes for Workday, Greenhouse, and Taleo parsers with quantifiable metric bullet points and active verbs.',
-    recommendedResources: ['Mitra ATS Analyzer', 'GitHub Showcase Guide', 'Action Verbs List'],
+    recommendedResources: ['MyVA ATS Analyzer', 'GitHub Showcase Guide', 'Action Verbs List'],
     stats: "Sri's Resume: Verified"
   }
 ];
@@ -1041,7 +1041,7 @@ export const initialProjects: Project[] = [
         'Create isolated Docker container runner with security sandboxing',
         'Deploy backend to Railway/Render and frontend to Vercel'
       ],
-      sampleRepoClone: 'git clone https://github.com/mitra-student/devconnect-starter.git\ncd devconnect-starter\nnpm install\nnpm run dev'
+      sampleRepoClone: 'git clone https://github.com/myva-student/devconnect-starter.git\ncd devconnect-starter\nnpm install\nnpm run dev'
     },
     sprintMilestones: [
       { text: 'WebRTC & Socket.io multi-cursor sync', status: 'done', note: 'Completed • Tested 4 peers' },
@@ -1079,7 +1079,7 @@ export const initialProjects: Project[] = [
         'Compute cosine similarity and generate actionable gap suggestions',
         'Build React frontend with drag-and-drop file upload and visual match dials'
       ],
-      sampleRepoClone: 'git clone https://github.com/mitra-student/ats-scorer-engine.git\ncd ats-scorer-engine\npip install -r requirements.txt\nuvicorn main:app --reload'
+      sampleRepoClone: 'git clone https://github.com/myva-student/ats-scorer-engine.git\ncd ats-scorer-engine\npip install -r requirements.txt\nuvicorn main:app --reload'
     }
   },
   {
@@ -1109,7 +1109,7 @@ export const initialProjects: Project[] = [
         'Handle graceful worker shutdown on SIGTERM without dropping in-flight jobs',
         'Expose Prometheus metrics for queue latency and processing times'
       ],
-      sampleRepoClone: 'git clone https://github.com/mitra-student/distributed-task-worker.git\ncd distributed-task-worker\ngo run main.go'
+      sampleRepoClone: 'git clone https://github.com/myva-student/distributed-task-worker.git\ncd distributed-task-worker\ngo run main.go'
     }
   },
   {
@@ -1139,7 +1139,7 @@ export const initialProjects: Project[] = [
         'Implement drag and drop with instant optimistic UI response',
         'Add analytics dashboard displaying burndown and task throughput'
       ],
-      sampleRepoClone: 'git clone https://github.com/mitra-student/kanban-saas.git\ncd kanban-saas\nnpm install && npm run dev'
+      sampleRepoClone: 'git clone https://github.com/myva-student/kanban-saas.git\ncd kanban-saas\nnpm install && npm run dev'
     }
   },
   {
@@ -1169,7 +1169,7 @@ export const initialProjects: Project[] = [
         'Set up API Gateway validating JWT and routing client HTTP requests to gRPC',
         'Containerize each service and orchestrate via Docker Compose'
       ],
-      sampleRepoClone: 'git clone https://github.com/mitra-student/microservices-mesh.git\ncd microservices-mesh\ndocker-compose up -d'
+      sampleRepoClone: 'git clone https://github.com/myva-student/microservices-mesh.git\ncd microservices-mesh\ndocker-compose up -d'
     }
   },
   {
@@ -1199,7 +1199,7 @@ export const initialProjects: Project[] = [
         'Load Pyodide Wasm package and expose standard library packages',
         'Intercept console.log and errors to stream output to virtual terminal'
       ],
-      sampleRepoClone: 'git clone https://github.com/mitra-student/wasm-playground.git\ncd wasm-playground\nnpm install && npm run dev'
+      sampleRepoClone: 'git clone https://github.com/myva-student/wasm-playground.git\ncd wasm-playground\nnpm install && npm run dev'
     }
   },
   {
@@ -1229,7 +1229,7 @@ export const initialProjects: Project[] = [
         'Render smooth sparkline trends for 24h gainers/losers',
         'Add threshold alert sound effects and browser notifications'
       ],
-      sampleRepoClone: 'git clone https://github.com/mitra-student/fintech-dashboard.git\ncd fintech-dashboard\nnpm install && npm run dev'
+      sampleRepoClone: 'git clone https://github.com/myva-student/fintech-dashboard.git\ncd fintech-dashboard\nnpm install && npm run dev'
     }
   }
 ];

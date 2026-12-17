@@ -96,7 +96,7 @@ export const GoogleAccountPickerModal: React.FC<GoogleAccountPickerModalProps> =
                 Sign in with Google
               </h3>
               <p className="text-xs text-outline">
-                Choose an account to continue to <strong className="text-primary font-bold">Mitra</strong>
+                Choose an account to continue to <strong className="text-primary font-bold">MyVA</strong>
               </p>
             </div>
           </div>
@@ -233,7 +233,7 @@ export const GoogleAccountPickerModal: React.FC<GoogleAccountPickerModalProps> =
           <div className="pt-4 border-t border-surface-container text-[11px] text-outline leading-relaxed flex items-start gap-2">
             <Shield className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <p>
-              To continue, Google will securely share your name, email address, and profile picture with <strong>Mitra</strong>. No passwords or private Google Drive data are ever shared.
+              To continue, Google will securely share your name, email address, and profile picture with <strong>MyVA</strong>. No passwords or private Google Drive data are ever shared.
             </p>
           </div>
         </div>

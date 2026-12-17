@@ -103,6 +103,35 @@ export interface PlacementDrive {
   logoUrl?: string;
 }
 
+export type IndiaJobCity =
+  | 'Hyderabad'
+  | 'Bengaluru'
+  | 'Chennai'
+  | 'Pune'
+  | 'Pondicherry'
+  | 'Mumbai'
+  | 'Delhi'
+  | 'Remote India'
+  | 'Other India';
+
+export interface LiveJobDrive {
+  id: string;
+  title: string;
+  company: string;
+  location: string;
+  city: IndiaJobCity;
+  jobType: string;
+  category: 'software' | 'ai-data' | 'cloud-devops' | 'entry-intern';
+  tags: string[];
+  salary?: string;
+  publishedAt: string;
+  postedAgo: string;
+  applyUrl: string;
+  logoUrl?: string;
+  source: string;
+  isRemote: boolean;
+}
+
 export interface CompanyPattern {
   id: string;
   company: string;

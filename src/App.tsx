@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TabType, UserProfile, AuthUser } from './types';
+import { TabType, UserProfile, AuthUser, LiveJobDrive } from './types';
 import { 
   initialProfile, 
   initialPlatforms, 
@@ -11,6 +11,7 @@ import {
   initialProjects 
 } from './data/initialData';
 import { getCurrentUser, signOut as authSignOut } from './services/authService';
+import { fetchLiveJobDrives } from './services/jobsService';
 
 import { Navbar } from './components/Navbar';
 import { DashboardView } from './components/DashboardView';
@@ -120,12 +121,50 @@ export default function App() {
   // 6. Toast Notification State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  // 7. Live Auto-Updating Job Drives State
+  const [liveJobs, setLiveJobs] = useState<LiveJobDrive[]>([]);
+  const [liveJobsLoading, setLiveJobsLoading] = useState<boolean>(true);
+  const [liveJobsUpdatedAt, setLiveJobsUpdatedAt] = useState<string | null>(null);
+  const [liveJobsSources, setLiveJobsSources] = useState<string[]>([]);
+  const [liveJobsError, setLiveJobsError] = useState<string | null>(null);
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage(null);
     }, 2500);
   };
+
+  const loadLiveJobs = async (forceRefresh = false) => {
+    setLiveJobsLoading(true);
+    setLiveJobsError(null);
+    try {
+      const data = await fetchLiveJobDrives(forceRefresh);
+      setLiveJobs(data.jobs);
+      setLiveJobsUpdatedAt(data.updatedAt);
+      setLiveJobsSources(data.sources || []);
+      if (forceRefresh) {
+        showToast(`Synced ${data.jobs.length} live job openings!`);
+      }
+    } catch (err: any) {
+      console.warn('Live jobs fetch error:', err);
+      setLiveJobsError(err?.message || 'Could not reach live job feeds');
+      if (forceRefresh) {
+        showToast('Could not refresh live feeds right now.');
+      }
+    } finally {
+      setLiveJobsLoading(false);
+    }
+  };
+
+  // Auto-fetch on mount and poll every 5 minutes for live job drives
+  useEffect(() => {
+    loadLiveJobs(false);
+    const intervalId = setInterval(() => {
+      loadLiveJobs(false);
+    }, 5 * 60 * 1000);
+    return () => clearInterval(intervalId);
+  }, []);
 
   // Sync to localStorage
   useEffect(() => {
@@ -327,7 +366,7 @@ export default function App() {
           setSearchModalOpen(true);
         }}
         onOpenAdvisor={() => {
-          if (!requireAuth('Please sign in to consult with Mitra AI Placement Mentor.')) return;
+          if (!requireAuth('Please sign in to consult with MyVA AI Placement Mentor.')) return;
           setAdvisorModalOpen(true);
         }}
         onOpenAuthModal={() => {
@@ -347,6 +386,10 @@ export default function App() {
             roadmapPhases={initialRoadmapPhases}
             projects={initialProjects}
             placementDrives={initialPlacementDrives}
+            liveJobs={liveJobs}
+            liveJobsLoading={liveJobsLoading}
+            liveJobsUpdatedAt={liveJobsUpdatedAt}
+            onRefreshLiveJobs={() => loadLiveJobs(true)}
             savedPlatformIds={savedPlatformIds}
             savedCourseIds={savedCourseIds}
             savedProjectIds={savedProjectIds}
@@ -364,7 +407,7 @@ export default function App() {
               setSearchModalOpen(true);
             }}
             onOpenAdvisor={() => {
-              if (!requireAuth('Please sign in to chat with Mitra AI Placement Mentor.')) return;
+              if (!requireAuth('Please sign in to chat with MyVA AI Placement Mentor.')) return;
               setAdvisorModalOpen(true);
             }}
             onLogStudyTime={handleLogStudyTime}
@@ -396,6 +439,12 @@ export default function App() {
             placementDrives={initialPlacementDrives}
             companyPatterns={initialCompanyPatterns}
             prepRounds={initialPrepRounds}
+            liveJobs={liveJobs}
+            liveJobsLoading={liveJobsLoading}
+            liveJobsUpdatedAt={liveJobsUpdatedAt}
+            liveJobsSources={liveJobsSources}
+            liveJobsError={liveJobsError}
+            onRefreshLiveJobs={() => loadLiveJobs(true)}
             onOpenAdvisor={() => setAdvisorModalOpen(true)}
           />
         )}
@@ -447,7 +496,7 @@ export default function App() {
       <Footer
         onNavigateTab={handleSelectTab}
         onOpenAdvisor={() => {
-          if (!requireAuth('Please sign in to access Mitra AI Mentor.')) return;
+          if (!requireAuth('Please sign in to access MyVA AI Mentor.')) return;
           setAdvisorModalOpen(true);
         }}
       />
@@ -463,7 +512,7 @@ export default function App() {
         onNavigateTab={handleSelectTab}
       />
 
-      {/* Mitra AI Advisor Chat Modal */}
+      {/* MyVA AI Advisor Chat Modal */}
       <AIAdvisorModal
         isOpen={advisorModalOpen}
         onClose={() => setAdvisorModalOpen(false)}

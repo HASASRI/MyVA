@@ -236,11 +236,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </button>
 
             <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white font-bold text-sm">
-                M
+              <div className="w-8 h-8 rounded-xl overflow-hidden bg-white/20 backdrop-blur-xs flex items-center justify-center text-white font-bold text-xs ring-1 ring-white/30">
+                <img
+                  src="/src/assets/images/myva_logo_1797491805537.jpg"
+                  alt="MyVA Logo"
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <span className="font-display font-extrabold text-base tracking-tight">
-                Mitra Career & Placement Hub
+                MyVA Career & Placement Hub
               </span>
             </div>
 

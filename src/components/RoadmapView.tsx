@@ -122,7 +122,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             Personalized Career Roadmap
           </h1>
           <p className="text-indigo-100 text-sm leading-relaxed">
-            Eliminate career confusion. Tell us your background, skills, and target CTC, and Mitra generates an exact 4-phase step-by-step pathway from fundamentals to placement victory.
+            Eliminate career confusion. Tell us your background, skills, and target CTC, and MyVA generates an exact 4-phase step-by-step pathway from fundamentals to placement victory.
           </p>
 
           <div className="pt-2 flex items-center gap-3">
@@ -328,7 +328,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-outline">
             <Sparkles className="w-4 h-4 text-amber-500" />
-            <span>Mitra will calculate exact prerequisites, project recommendations, and OA topics.</span>
+            <span>MyVA will calculate exact prerequisites, project recommendations, and OA topics.</span>
           </div>
 
           <button

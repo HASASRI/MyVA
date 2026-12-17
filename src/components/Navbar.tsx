@@ -80,8 +80,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-2 ring-primary/20 shadow-md shadow-primary/20 group-hover:scale-105 group-hover:ring-primary/40 transition-all bg-gradient-to-tr from-primary to-primary-container shrink-0">
                 <img 
-                  src="/src/assets/images/mitra_logo_1791625654446.jpg" 
-                  alt="Mitra Logo" 
+                  src="/src/assets/images/myva_logo_1797491805537.jpg" 
+                  alt="MyVA Logo" 
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-display font-extrabold text-xl tracking-tight text-on-surface">
-                    Mitra
+                    MyVA
                   </span>
                   <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary uppercase tracking-wider">
                     CSE/IT
@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               title="Search resources (Cmd+K)"
             >
               <Search className="w-3.5 h-3.5 text-outline group-hover:text-primary transition-colors" />
-              <span className="hidden sm:inline">Search Mitra...</span>
+              <span className="hidden sm:inline">Search MyVA...</span>
               <kbd className="hidden md:inline-block text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-outline border border-surface-container-highest">
                 ⌘K
               </kbd>

@@ -89,7 +89,7 @@ export const Badges: React.FC<BadgesProps> = ({
         targetValue: 50,
         unit: 'hours',
         unlocked: studyHours >= 50,
-        perkReward: '+750 XP • Gold Mitra Profile Frame',
+        perkReward: '+750 XP • Gold MyVA Profile Frame',
         xpPoints: 750,
       },
 
@@ -366,7 +366,7 @@ export const Badges: React.FC<BadgesProps> = ({
   };
 
   const handleShareBadge = (badge: Badge) => {
-    const text = `🏆 I just unlocked the "${badge.title}" badge on Mitra Student OS! (${badge.description})`;
+    const text = `🏆 I just unlocked the "${badge.title}" badge on MyVA Student OS! (${badge.description})`;
     navigator.clipboard?.writeText(text);
     setCopiedShare(true);
     setTimeout(() => setCopiedShare(false), 2000);
@@ -605,7 +605,7 @@ export const Badges: React.FC<BadgesProps> = ({
               Placement Gamification & Interview Readiness
             </h4>
             <p className="text-xs text-indigo-900/80 mt-0.5">
-              Badges boost your Mitra Placement Readiness Score and unlock recruiter verification tags on your candidate profile.
+              Badges boost your MyVA Placement Readiness Score and unlock recruiter verification tags on your candidate profile.
             </p>
           </div>
         </div>

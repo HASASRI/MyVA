@@ -341,7 +341,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
         {/* Modal Footer */}
         <div className="p-3 bg-surface-container-low border-t border-surface-container-high flex items-center justify-between text-xs text-outline">
-          <span>Navigate Mitra quickly</span>
+          <span>Navigate MyVA quickly</span>
           <div className="flex items-center gap-2">
             <span>Press <kbd className="px-1.5 py-0.5 rounded bg-white border border-surface-container-high text-[10px]">ESC</kbd> to exit</span>
           </div>

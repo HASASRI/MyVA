@@ -535,7 +535,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 </div>
                 <div>
                   <h3 className="font-display font-bold text-base text-on-surface">
-                    Mitra AI Course Matcher
+                    MyVA AI Course Matcher
                   </h3>
                   <p className="text-xs text-outline">Personalized sequence for your exact targets</p>
                 </div>
@@ -577,7 +577,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   className="px-4 py-2 rounded-xl bg-purple-700 text-white font-bold hover:bg-purple-800 transition-all flex items-center gap-1.5"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-                  Chat with Mitra AI Mentor
+                  Chat with MyVA AI Mentor
                 </button>
               </div>
             </div>

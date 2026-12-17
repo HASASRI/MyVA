@@ -17,8 +17,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTab, onOpenAdvisor }) 
             <div className="flex items-center gap-3">
               <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-2 ring-primary/20 shadow-md shadow-primary/20 bg-gradient-to-tr from-primary to-primary-container shrink-0">
                 <img 
-                  src="/src/assets/images/mitra_logo_1791625654446.jpg" 
-                  alt="Mitra Logo" 
+                  src="/src/assets/images/myva_logo_1797491805537.jpg" 
+                  alt="MyVA Logo" 
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTab, onOpenAdvisor }) 
               </div>
               <div>
                 <span className="font-display font-extrabold text-xl tracking-tight text-on-surface">
-                  Mitra
+                  MyVA
                 </span>
                 <span className="text-[10px] ml-1.5 font-bold px-1.5 py-0.5 rounded-full bg-primary/10 text-primary uppercase">
                   Career Companion
@@ -136,13 +136,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateTab, onOpenAdvisor }) 
               className="px-4 py-2 rounded-xl bg-primary text-white font-bold text-xs hover:bg-primary-container shadow-2xs hover:shadow-xs transition-all flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              Chat with Mitra AI
+              Chat with MyVA AI
             </button>
           </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-outline">
-          <p>© {new Date().getFullYear()} Mitra — Your Career Companion. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} MyVA — Your Career Companion. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span>Genuine official links</span>
             <span>•</span>

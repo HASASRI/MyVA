@@ -55,8 +55,8 @@ export const Logo: React.FC<LogoProps> = ({
       {/* Main emblem container */}
       <div className={`relative w-full h-full overflow-hidden ${sizeMap.rounded} bg-[#0b1120] border border-white/20 shadow-md shadow-primary/20 flex items-center justify-center`}>
         <img
-          src="/src/assets/images/mitra_app_logo_1791625092642.jpg"
-          alt="Mitra Logo"
+          src="/src/assets/images/myva_logo_1797491805537.jpg"
+          alt="MyVA Logo"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center transform scale-110"
           onError={(e) => {
@@ -105,7 +105,7 @@ export const Logo: React.FC<LogoProps> = ({
       <div>
         <div className="flex items-center gap-1.5 leading-none">
           <span className={`font-display font-black tracking-tight text-on-surface ${sizeMap.text} bg-gradient-to-r from-[#1e1b4b] via-[#3525cd] to-[#4338ca] bg-clip-text text-transparent`}>
-            Mitra
+            MyVA
           </span>
           <span className={`font-bold rounded-full bg-gradient-to-r from-primary/15 to-indigo-500/15 text-primary border border-primary/20 uppercase tracking-wider ${sizeMap.badge}`}>
             CSE/IT

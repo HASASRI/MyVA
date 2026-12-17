@@ -7,7 +7,8 @@ import {
   Project, 
   TabType,
   PlacementDrive,
-  AuthUser
+  AuthUser,
+  LiveJobDrive
 } from '../types';
 import { PomodoroWidget } from './PomodoroWidget';
 import { PhotoUploadModal } from './PhotoUploadModal';
@@ -33,7 +34,8 @@ import {
   BarChart2,
   Timer,
   Camera,
-  LogIn
+  LogIn,
+  RefreshCw
 } from 'lucide-react';
 
 interface DashboardViewProps {
@@ -43,6 +45,10 @@ interface DashboardViewProps {
   roadmapPhases: RoadmapPhase[];
   projects: Project[];
   placementDrives: PlacementDrive[];
+  liveJobs?: LiveJobDrive[];
+  liveJobsLoading?: boolean;
+  liveJobsUpdatedAt?: string | null;
+  onRefreshLiveJobs?: () => void;
   savedPlatformIds: string[];
   savedCourseIds: string[];
   savedProjectIds: string[];
@@ -65,6 +71,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   roadmapPhases,
   projects,
   placementDrives,
+  liveJobs = [],
+  liveJobsLoading = false,
+  liveJobsUpdatedAt = null,
+  onRefreshLiveJobs,
   savedPlatformIds,
   savedCourseIds,
   savedProjectIds,
@@ -221,7 +231,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-900 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg active:scale-95 transition-all flex items-center gap-2"
               >
                 <Sparkles className="w-4 h-4 text-stone-900" />
-                Ask Mitra AI
+                Ask MyVA AI
               </button>
             </div>
           </div>
@@ -809,52 +819,126 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          {/* 2. Urgent Placement Drives Countdown */}
+          {/* 2. Live & Urgent India Placement Drives Countdown */}
           <div className="bg-white rounded-3xl p-5 border border-surface-container-high shadow-2xs space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-rose-700 flex items-center gap-1.5">
-                <Briefcase className="w-4 h-4 text-rose-600" />
-                Active Placement Drives
-              </span>
-              <button
-                onClick={() => onNavigateTab('placements')}
-                className="text-[11px] font-bold text-primary hover:underline"
-              >
-                View all
-              </button>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <Briefcase className="w-4 h-4 text-emerald-600" />
+                <span className="text-xs font-bold uppercase tracking-wider text-on-surface">
+                  {liveJobs.length > 0 ? 'Live India Job Drives' : 'Active Placement Drives'}
+                </span>
+                {liveJobs.length > 0 && (
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Live
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                {onRefreshLiveJobs && (
+                  <button
+                    onClick={onRefreshLiveJobs}
+                    disabled={liveJobsLoading}
+                    title="Refresh live India job drives"
+                    className="p-1 rounded-lg text-outline hover:text-primary hover:bg-surface-container transition-colors"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${liveJobsLoading ? 'animate-spin text-primary' : ''}`} />
+                  </button>
+                )}
+                <button
+                  onClick={() => onNavigateTab('placements')}
+                  className="text-[11px] font-bold text-primary hover:underline"
+                >
+                  View all
+                </button>
+              </div>
             </div>
 
+            {liveJobsUpdatedAt && (
+              <p className="text-[10px] text-outline -mt-2">
+                India hubs synced at {new Date(liveJobsUpdatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              </p>
+            )}
+
             <div className="space-y-2.5">
-              {urgentDrives.map((drive) => (
-                <div
-                  key={drive.id}
-                  className="p-3 rounded-2xl bg-surface-container-low border border-surface-container-high hover:border-primary/30 transition-all space-y-1.5"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-lg bg-white border border-surface-container-high p-0.5 shrink-0 overflow-hidden">
-                        <CompanyLogo codeOrName={drive.company} className="w-full h-full object-contain" />
+              {liveJobs.length > 0 ? (
+                liveJobs.slice(0, 3).map((job) => (
+                  <div
+                    key={job.id}
+                    className="p-3 rounded-2xl bg-surface-container-low border border-surface-container-high hover:border-primary/30 transition-all space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className="w-6 h-6 rounded-lg bg-white border border-surface-container-high p-0.5 shrink-0 overflow-hidden flex items-center justify-center relative">
+                          <span className="text-[10px] font-extrabold text-primary">
+                            {job.company.slice(0, 2).toUpperCase()}
+                          </span>
+                          {job.logoUrl && (
+                            <img
+                              src={job.logoUrl}
+                              alt={job.company}
+                              className="w-full h-full object-contain absolute inset-0 bg-white p-0.5"
+                              referrerPolicy="no-referrer"
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).style.display = 'none';
+                              }}
+                            />
+                          )}
+                        </div>
+                        <span className="font-bold text-xs text-on-surface truncate">{job.company}</span>
                       </div>
-                      <span className="font-bold text-xs text-on-surface">{drive.company}</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                        {job.city || 'India'}
+                      </span>
                     </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-                      {drive.deadlineText}
-                    </span>
+                    <p className="text-xs font-semibold text-on-surface line-clamp-1">{job.title}</p>
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-[10px] text-outline truncate max-w-[155px]">
+                        {job.location} • {job.postedAgo}
+                      </span>
+                      <a
+                        href={job.applyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1 shrink-0"
+                      >
+                        Apply <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
                   </div>
-                  <p className="text-xs text-outline line-clamp-1">{drive.programRole}</p>
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-[10px] text-outline">{drive.eligibleBatches}</span>
-                    <a
-                      href={drive.officialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"
-                    >
-                      Apply <ExternalLink className="w-3 h-3" />
-                    </a>
+                ))
+              ) : (
+                urgentDrives.map((drive) => (
+                  <div
+                    key={drive.id}
+                    className="p-3 rounded-2xl bg-surface-container-low border border-surface-container-high hover:border-primary/30 transition-all space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-lg bg-white border border-surface-container-high p-0.5 shrink-0 overflow-hidden">
+                          <CompanyLogo codeOrName={drive.company} className="w-full h-full object-contain" />
+                        </div>
+                        <span className="font-bold text-xs text-on-surface">{drive.company}</span>
+                      </div>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                        {drive.deadlineText}
+                      </span>
+                    </div>
+                    <p className="text-xs text-outline line-clamp-1">{drive.programRole}</p>
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-[10px] text-outline">{drive.eligibleBatches}</span>
+                      <a
+                        href={drive.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"
+                      >
+                        Apply <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
 
@@ -892,20 +976,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          {/* 4. Mitra AI Coach Mini Card */}
+          {/* 4. MyVA AI Coach Mini Card */}
           <div className="bg-gradient-to-tr from-purple-100 via-indigo-50 to-white rounded-3xl p-5 border border-purple-200/70 space-y-3">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-xs">
                 <Sparkles className="w-4 h-4 text-amber-200" />
               </div>
               <div>
-                <h3 className="font-bold text-xs text-on-surface">Mitra Placement AI</h3>
+                <h3 className="font-bold text-xs text-on-surface">MyVA Placement AI</h3>
                 <p className="text-[10px] text-outline">Instant career & interview advice</p>
               </div>
             </div>
 
             <p className="text-xs text-on-surface-variant leading-relaxed">
-              Have doubts about campus drives, resume keywords, or choosing between C++ vs Java? Ask your Mitra AI companion anytime.
+              Have doubts about campus drives, resume keywords, or choosing between C++ vs Java? Ask your MyVA AI companion anytime.
             </p>
 
             <button

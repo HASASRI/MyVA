@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { PlacementDrive, CompanyPattern, PrepRound } from '../types';
+import React, { useState, useMemo } from 'react';
+import { PlacementDrive, CompanyPattern, PrepRound, LiveJobDrive, IndiaJobCity } from '../types';
 import { CompanyLogo, PlatformLogo } from './BrandLogos';
 import { 
   mockPlacementQuestions, 
@@ -23,25 +23,82 @@ import {
   Send,
   Building2,
   Calendar,
-  Layers
+  Layers,
+  Search,
+  MapPin,
+  Radio
 } from 'lucide-react';
 
 interface PlacementsViewProps {
   placementDrives: PlacementDrive[];
   companyPatterns: CompanyPattern[];
   prepRounds: PrepRound[];
+  liveJobs?: LiveJobDrive[];
+  liveJobsLoading?: boolean;
+  liveJobsUpdatedAt?: string | null;
+  liveJobsSources?: string[];
+  liveJobsError?: string | null;
+  onRefreshLiveJobs?: () => void;
   onOpenAdvisor: () => void;
 }
 
 type PlacementSubTab = 'drives' | 'quiz' | 'companies' | 'rounds' | 'ai-mock' | 'resume';
 
+const INDIA_CITY_TABS: { id: 'All' | IndiaJobCity; label: string }[] = [
+  { id: 'All', label: 'All India' },
+  { id: 'Hyderabad', label: 'Hyderabad' },
+  { id: 'Bengaluru', label: 'Bengaluru' },
+  { id: 'Chennai', label: 'Chennai' },
+  { id: 'Pune', label: 'Pune' },
+  { id: 'Pondicherry', label: 'Pondicherry' },
+  { id: 'Mumbai', label: 'Mumbai' },
+  { id: 'Delhi', label: 'Delhi NCR' },
+  { id: 'Remote India', label: 'Remote (India)' },
+];
+
 export const PlacementsView: React.FC<PlacementsViewProps> = ({
   placementDrives,
   companyPatterns,
   prepRounds,
+  liveJobs = [],
+  liveJobsLoading = false,
+  liveJobsUpdatedAt = null,
+  liveJobsSources = [],
+  liveJobsError = null,
+  onRefreshLiveJobs,
   onOpenAdvisor,
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<PlacementSubTab>('drives');
+  const [selectedCity, setSelectedCity] = useState<'All' | IndiaJobCity>('All');
+  const [liveCategory, setLiveCategory] = useState<'all' | 'software' | 'entry-intern' | 'ai-data' | 'cloud-devops'>('all');
+  const [liveSearch, setLiveSearch] = useState('');
+  const [showAllLiveJobs, setShowAllLiveJobs] = useState(false);
+
+  const cityCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: liveJobs.length };
+    for (const job of liveJobs) {
+      counts[job.city] = (counts[job.city] || 0) + 1;
+    }
+    return counts;
+  }, [liveJobs]);
+
+  const filteredLiveJobs = useMemo(() => {
+    const q = liveSearch.trim().toLowerCase();
+    return liveJobs.filter((job) => {
+      if (selectedCity !== 'All' && job.city !== selectedCity) return false;
+      if (liveCategory !== 'all' && job.category !== liveCategory) return false;
+      if (!q) return true;
+      return (
+        job.title.toLowerCase().includes(q) ||
+        job.company.toLowerCase().includes(q) ||
+        job.location.toLowerCase().includes(q) ||
+        job.city.toLowerCase().includes(q) ||
+        job.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [liveJobs, selectedCity, liveCategory, liveSearch]);
+
+  const visibleLiveJobs = showAllLiveJobs ? filteredLiveJobs : filteredLiveJobs.slice(0, 9);
 
   // Interactive Mock Quiz State
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
@@ -143,18 +200,274 @@ export const PlacementsView: React.FC<PlacementsViewProps> = ({
 
       {/* 2. SubTab 1: Active Placement Drives */}
       {activeSubTab === 'drives' && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
+        <div className="space-y-8">
+          {/* LIVE AUTO-UPDATING INDIA TECH JOB DRIVES */}
+          <div className="rounded-3xl bg-white border border-emerald-200/80 shadow-xs p-5 sm:p-6 space-y-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-surface-container-high">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase tracking-wider">
+                    <Radio className="w-3 h-3 text-emerald-600 animate-pulse" />
+                    Live India Feed
+                  </span>
+                  {liveJobsSources.length > 0 && (
+                    <span className="text-[11px] font-semibold text-outline">
+                      Sources: {liveJobsSources.join(' + ')}
+                    </span>
+                  )}
+                  {liveJobsUpdatedAt && (
+                    <span className="text-[11px] text-outline">
+                      • Synced {new Date(liveJobsUpdatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} (refreshes every 5m)
+                    </span>
+                  )}
+                </div>
+                <h2 className="font-display font-extrabold text-xl text-on-surface">
+                  Live India Tech Job Openings
+                </h2>
+                <p className="text-xs text-outline">
+                  100% India-verified roles across Hyderabad, Bengaluru, Chennai, Pune, Pondicherry, Mumbai &amp; Delhi NCR
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  {filteredLiveJobs.length} India Jobs
+                </span>
+                {onRefreshLiveJobs && (
+                  <button
+                    type="button"
+                    onClick={onRefreshLiveJobs}
+                    disabled={liveJobsLoading}
+                    className="px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-container transition-all flex items-center gap-1.5 shadow-2xs disabled:opacity-60"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${liveJobsLoading ? 'animate-spin' : ''}`} />
+                    <span>{liveJobsLoading ? 'Syncing...' : 'Refresh Now'}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Indian City Filter Bar */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-outline">
+                <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Filter by Indian Tech Hub</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {INDIA_CITY_TABS.map((cityTab) => {
+                  const count = cityCounts[cityTab.id] || 0;
+                  return (
+                    <button
+                      key={cityTab.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCity(cityTab.id);
+                        setShowAllLiveJobs(false);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                        selectedCity === cityTab.id
+                          ? 'bg-emerald-700 text-white shadow-2xs'
+                          : 'bg-emerald-50/60 text-emerald-950 border border-emerald-200/70 hover:bg-emerald-100/70'
+                      }`}
+                    >
+                      <span>{cityTab.label}</span>
+                      {liveJobs.length > 0 && (
+                        <span
+                          className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                            selectedCity === cityTab.id
+                              ? 'bg-white/20 text-white'
+                              : 'bg-white text-emerald-800'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Category Filters & Search */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {[
+                  { id: 'all', label: 'All Tech Roles' },
+                  { id: 'software', label: 'Software / Full-Stack' },
+                  { id: 'entry-intern', label: 'Entry / Intern / SDE-1' },
+                  { id: 'ai-data', label: 'AI & Data' },
+                  { id: 'cloud-devops', label: 'Cloud & DevOps' },
+                ].map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setLiveCategory(cat.id as any)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                      liveCategory === cat.id
+                        ? 'bg-primary text-white shadow-2xs'
+                        : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full lg:w-80">
+                <Search className="w-3.5 h-3.5 text-outline absolute left-3 top-2.5" />
+                <input
+                  type="text"
+                  value={liveSearch}
+                  onChange={(e) => setLiveSearch(e.target.value)}
+                  placeholder="Search role, company, or Hyderabad, Pune, Chennai..."
+                  className="w-full pl-8 pr-3 py-2 rounded-xl bg-surface-container-low border border-surface-container-high text-xs text-on-surface focus:outline-none focus:border-primary"
+                />
+              </div>
+            </div>
+
+            {/* Error Notice */}
+            {liveJobsError && liveJobs.length === 0 && (
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>{liveJobsError}</span>
+                </div>
+                {onRefreshLiveJobs && (
+                  <button
+                    onClick={onRefreshLiveJobs}
+                    className="px-3 py-1 rounded-lg bg-amber-600 text-white font-bold text-xs hover:bg-amber-700 shrink-0"
+                  >
+                    Retry
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Loading Skeleton */}
+            {liveJobsLoading && liveJobs.length === 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <div key={n} className="h-48 rounded-2xl bg-surface-container-low border border-surface-container-high animate-pulse p-5" />
+                ))}
+              </div>
+            ) : visibleLiveJobs.length > 0 ? (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {visibleLiveJobs.map((job) => (
+                    <div
+                      key={job.id}
+                      className="rounded-2xl bg-surface-container-lowest border border-surface-container-high p-5 flex flex-col justify-between hover:border-primary/40 hover:shadow-sm transition-all group"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="w-11 h-11 rounded-xl bg-white border border-surface-container-high p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs relative">
+                            <span className="text-xs font-extrabold text-primary">
+                              {job.company.slice(0, 2).toUpperCase()}
+                            </span>
+                            {job.logoUrl && (
+                              <img
+                                src={job.logoUrl}
+                                alt={job.company}
+                                className="w-full h-full object-contain absolute inset-0 bg-white p-1.5"
+                                referrerPolicy="no-referrer"
+                                onError={(e) => {
+                                  (e.currentTarget as HTMLImageElement).style.display = 'none';
+                                }}
+                              />
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              {job.postedAgo}
+                            </span>
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-container text-outline">
+                              {job.source}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h3 className="font-display font-bold text-sm text-on-surface group-hover:text-primary transition-colors line-clamp-2">
+                            {job.title}
+                          </h3>
+                          <p className="text-xs font-semibold text-primary mt-0.5 truncate">
+                            {job.company}
+                          </p>
+                          <p className="text-[11px] text-outline flex items-center gap-1 mt-1 truncate">
+                            <MapPin className="w-3 h-3 shrink-0" />
+                            <span>{job.location}</span>
+                            <span>•</span>
+                            <span className="capitalize">{job.jobType}</span>
+                          </p>
+                          {job.salary && (
+                            <p className="text-[11px] font-bold text-emerald-700 mt-1 truncate">
+                              {job.salary}
+                            </p>
+                          )}
+                        </div>
+
+                        {job.tags.length > 0 && (
+                          <div className="flex flex-wrap gap-1 pt-1">
+                            {job.tags.map((tag, idx) => (
+                              <span
+                                key={idx}
+                                className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-surface-container-high text-on-surface-variant font-medium"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="pt-4 mt-4 border-t border-surface-container-high">
+                        <a
+                          href={job.applyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-container shadow-2xs transition-all flex items-center justify-center gap-1.5"
+                        >
+                          <span>Apply Directly</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {filteredLiveJobs.length > 9 && (
+                  <div className="text-center pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowAllLiveJobs(!showAllLiveJobs)}
+                      className="px-5 py-2 rounded-xl border border-surface-container-high bg-surface-container-low hover:bg-surface-container text-xs font-bold text-on-surface transition-all"
+                    >
+                      {showAllLiveJobs
+                        ? 'Show Fewer Live Jobs'
+                        : `View All ${filteredLiveJobs.length} Live Openings`}
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="text-center py-8 text-xs text-outline">
+                No live roles match your current filter. Try switching categories or clearing the search box.
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between pt-2">
             <div>
               <h2 className="font-display font-bold text-xl text-on-surface">
-                Campus & Off-Campus Hiring Drives (2025 - 2026 Batch)
+                Curated Campus Hiring Drives (2025 - 2026 Batch)
               </h2>
               <p className="text-xs text-outline">
-                Verified registration links directly to official career portals
+                Official campus & early-career registration portals
               </p>
             </div>
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
-              {placementDrives.length} Open Drives
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-primary border border-primary/20">
+              {placementDrives.length} Campus Portals
             </span>
           </div>
 
@@ -260,7 +573,7 @@ export const PlacementsView: React.FC<PlacementsViewProps> = ({
                 PRACTICE ASSESSMENT
               </span>
               <h2 className="font-display font-bold text-xl text-on-surface mt-1">
-                Mitra Campus Placement Readiness Quiz
+                MyVA Campus Placement Readiness Quiz
               </h2>
               <p className="text-xs text-outline">
                 Real questions asked in TCS Digital, Amazon, Infosys, and Cognizant OA rounds

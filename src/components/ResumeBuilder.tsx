@@ -110,7 +110,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
     ],
     achievements: [
       `Solved ${profile.leetCodeSolved || 142}+ problems on LeetCode with ${profile.leetCodeRating || 1680} contest rating.`,
-      `Maintained a ${profile.dailyStreakDays || 5}+ day continuous coding streak on Mitra Student OS and GitHub.`,
+      `Maintained a ${profile.dailyStreakDays || 5}+ day continuous coding streak on MyVA Student OS and GitHub.`,
       'Ranked in top 2% among 4,500+ participants in National Collegiate Coding Championship.',
       `${profile.hackerRankBadge || '5-Star Problem Solving Gold Badge'} certified on HackerRank.`
     ]
@@ -182,8 +182,8 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
         <div className="flex items-start gap-4">
           <div className="relative w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-primary/20 shadow-md bg-surface-container shrink-0 hidden sm:block">
             <img 
-              src="/src/assets/images/mitra_logo_1791625654446.jpg" 
-              alt="Mitra Logo" 
+              src="/src/assets/images/myva_logo_1797491805537.jpg" 
+              alt="MyVA Logo" 
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
               onError={(e) => {
@@ -279,7 +279,7 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
                   onChange={(e) => setShowLogoOnResume(e.target.checked)} 
                   className="rounded text-primary focus:ring-primary h-3.5 w-3.5"
                 />
-                <span>Include Mitra Crest Logo</span>
+                <span>Include MyVA Crest Logo</span>
               </label>
 
               <div className="flex items-center gap-1.5">
@@ -302,21 +302,21 @@ ${resumeData.achievements.map(a => `• ${a}`).join('\n')}
 
           {/* Printable 8.5x11 / A4 Document Container */}
           <div className="bg-white rounded-2xl p-8 sm:p-12 border border-slate-300 shadow-md max-w-4xl mx-auto text-slate-900 font-sans leading-relaxed text-[13px] print:shadow-none print:border-none print:p-0">
-            {/* Optional Mitra Verified Tech Crest */}
+            {/* Optional MyVA Verified Tech Crest */}
             {showLogoOnResume && (
               <div className="flex items-center justify-between pb-4 mb-2 border-b border-slate-200">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl overflow-hidden ring-1 ring-slate-300 shadow-xs bg-slate-50 shrink-0">
                     <img 
-                      src="/src/assets/images/mitra_logo_1791625654446.jpg" 
-                      alt="Mitra Verified" 
+                      src="/src/assets/images/myva_logo_1797491805537.jpg" 
+                      alt="MyVA Verified" 
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />
                   </div>
                   <div>
                     <span className="text-[11px] font-extrabold tracking-wide text-indigo-900 uppercase block">
-                      Mitra Verified Tech Scholar
+                      MyVA Verified Tech Scholar
                     </span>
                     <span className="text-[10px] text-slate-500 font-mono">
                       Student ID: {profile.rollNo || '2024MCS014'} • {profile.degreeType || 'M.Tech'}

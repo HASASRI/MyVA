@@ -35,7 +35,7 @@ export const AIAdvisorModal: React.FC<AIAdvisorModalProps> = ({
     {
       id: 'welcome',
       sender: 'ai',
-      text: `Hello ${profile.name}! 👋 I am your Mitra AI Career Coach. Ask me anything about campus placement drives, choosing between C++ vs Java, preparing for TCS Digital or Amazon SDE-1, building recruiter-magnet projects, or overcoming coding roadblocks. How can I guide you today?`,
+      text: `Hello ${profile.name}! 👋 I am your MyVA AI Career Coach. Ask me anything about campus placement drives, choosing between C++ vs Java, preparing for TCS Digital or Amazon SDE-1, building recruiter-magnet projects, or overcoming coding roadblocks. How can I guide you today?`,
       timestamp: 'Just now',
     },
   ]);
@@ -101,8 +101,8 @@ export const AIAdvisorModal: React.FC<AIAdvisorModalProps> = ({
           <div className="flex items-center gap-3">
             <div className="relative w-11 h-11 rounded-2xl overflow-hidden ring-2 ring-white/30 shadow-md bg-white/10 shrink-0">
               <img 
-                src="/src/assets/images/mitra_logo_1791625654446.jpg" 
-                alt="Mitra Logo" 
+                src="/src/assets/images/myva_logo_1797491805537.jpg" 
+                alt="MyVA Logo" 
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -112,7 +112,7 @@ export const AIAdvisorModal: React.FC<AIAdvisorModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h3 className="font-display font-bold text-base">Mitra AI Career Coach</h3>
+                <h3 className="font-display font-bold text-base">MyVA AI Career Coach</h3>
                 <span className="text-[10px] font-extrabold px-1.5 py-0.2 rounded-full bg-white/20 text-amber-200">
                   ONLINE
                 </span>
@@ -172,7 +172,7 @@ export const AIAdvisorModal: React.FC<AIAdvisorModalProps> = ({
           {isLoading && (
             <div className="flex items-center gap-2 text-xs text-outline pl-10">
               <div className="w-4 h-4 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-              <span>Mitra is formulating recommendations...</span>
+              <span>MyVA is formulating recommendations...</span>
             </div>
           )}
         </div>

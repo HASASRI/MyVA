@@ -245,5 +245,5 @@ export async function askMitraAI(question: string, context?: any): Promise<strin
     console.warn('Network call to /api/ai/chat failed:', err);
   }
 
-  return `Here is Mitra's advice for your career journey:\n\n1. **Focus on Quality over Quantity**: Solving 150 LeetCode problems deeply with pattern understanding is much more effective than skimming 500 problems.\n2. **Projects That Stand Out**: Instead of basic clones, build full-stack apps with authentication, real databases, and live deployment on Vercel or Render.\n3. **Core CS Subjects**: Dedicate 2 hours each weekend to OS, DBMS, and Computer Networks.\n4. **Stay Consistent**: Even 45 minutes of daily practice will compound over a semester. Keep going, Sri! 🚀`;
+  return `Here is MyVA's advice for your career journey:\n\n1. **Focus on Quality over Quantity**: Solving 150 LeetCode problems deeply with pattern understanding is much more effective than skimming 500 problems.\n2. **Projects That Stand Out**: Instead of basic clones, build full-stack apps with authentication, real databases, and live deployment on Vercel or Render.\n3. **Core CS Subjects**: Dedicate 2 hours each weekend to OS, DBMS, and Computer Networks.\n4. **Stay Consistent**: Even 45 minutes of daily practice will compound over a semester. Keep going, Sri! 🚀`;
 }

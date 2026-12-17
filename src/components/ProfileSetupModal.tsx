@@ -84,13 +84,13 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({
         <div className="bg-gradient-to-r from-primary via-indigo-700 to-primary-container p-6 text-white shrink-0">
           <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-xs font-bold w-fit mb-2">
             <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-            <span>Welcome to Mitra • New User Onboarding</span>
+            <span>Welcome to MyVA • New User Onboarding</span>
           </div>
           <h2 className="font-display font-black text-2xl text-white">
             Create Your Campus Placement Profile
           </h2>
           <p className="text-xs text-white/80 mt-1 max-w-lg">
-            Hi {authUser?.name || 'there'}! Personalize your profile so Mitra can tailor company test patterns, syllabus roadmaps, and your placement readiness score.
+            Hi {authUser?.name || 'there'}! Personalize your profile so MyVA can tailor company test patterns, syllabus roadmaps, and your placement readiness score.
           </p>
 
           {/* Stepper tabs */}
@@ -383,7 +383,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({
                     <span>Configuring Profile...</span>
                   ) : (
                     <>
-                      <span>Complete Profile & Unlock Mitra Hub</span>
+                      <span>Complete Profile & Unlock MyVA Hub</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
