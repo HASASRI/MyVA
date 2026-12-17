@@ -9,6 +9,12 @@
 </p>
 
 <p align="center">
+  <a href="https://ais-pre-eesglv2dnnrr2bxq7wmrvc-625739694139.asia-southeast1.run.app" target="_blank">
+    <img alt="Try MyVA Live" src="https://img.shields.io/badge/Live_Demo-Try_MyVA_Now-3525CD?style=for-the-badge&logo=googlechrome&logoColor=white" />
+  </a>
+</p>
+
+<p align="center">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
@@ -18,8 +24,17 @@
 
 ---
 
+## Try It Live
+
+Experience the live web app directly in your browser (no setup required):
+
+👉 **[Launch MyVA — Your Career Companion](https://ais-pre-eesglv2dnnrr2bxq7wmrvc-625739694139.asia-southeast1.run.app)**
+
+---
+
 ## Table of Contents
 
+- [Try It Live](#try-it-live)
 - [Overview](#overview)
 - [Features & App Modules](#features--app-modules)
   - [1. Dashboard](#1-dashboard)
